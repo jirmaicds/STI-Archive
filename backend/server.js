@@ -19,10 +19,10 @@ app.use((req, res, next) => {
 // --- Demo data (in-memory only) ---
 const db = {
   users: [
-    { id: 1, fullname: 'Admin User', email: 'admin@stiarchives.demo', password: 'admin123', role: 'admin', user_type: 'admin', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-01T00:00:00Z' },
+    { id: 1, fullname: 'Admin', email: 'admin@stiarchives.demo', password: 'admin123', role: 'admin', user_type: 'admin', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-01T00:00:00Z' },
     { id: 2, fullname: 'Co Admin', email: 'coadmin@stiarchives.demo', password: 'coadmin123', role: 'coadmin', user_type: 'coadmin', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-02T00:00:00Z' },
-    { id: 3, fullname: 'Student One', email: 'student1@stiarchives.demo', password: 'student123', role: 'user', user_type: 'user', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-03T00:00:00Z' },
-    { id: 4, fullname: 'Pending User', email: 'pending@stiarchives.demo', password: 'pending123', role: 'pending', user_type: 'user', verified: false, new_user: true, rejected: false, banned: false, isactive: false, created_at: '2026-01-04T00:00:00Z' }
+    { id: 3, fullname: 'Student', email: 'student@stiarchives.demo', password: 'student123', role: 'user', user_type: 'user', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-03T00:00:00Z' },
+    { id: 4, fullname: 'Pending', email: 'pending@stiarchives.demo', password: 'pending123', role: 'pending', user_type: 'user', verified: false, new_user: true, rejected: false, banned: false, isactive: false, created_at: '2026-01-04T00:00:00Z' }
   ],
   articles: [
     { id: 1, title: 'Smart Attendance System Using QR Codes', authors: 'Dela Cruz, J.; Santos, M.', category: 'Information Technology', strand: 'IT', level: 'College', program: 'BSIT', year: '2025', type: 'Capstone', summary: 'A demo capstone project showcasing a QR-based attendance workflow.', pdf_path: '', topic: 'Systems', created_at: '2026-02-01T00:00:00Z' },
@@ -70,11 +70,20 @@ app.post('/api/auth/login', (req, res) => {
   const loginField = (req.body.fullname || req.body.email || '').toLowerCase().trim();
   const password = req.body.password || '';
   if (!loginField || !password) return res.status(400).json({ success: false, error: 'Username/email and password are required' });
-  const user = db.users.find(u => u.fullname.toLowerCase() === loginField || (u.email || '').toLowerCase() === loginField);
+  const user = db.users.find(u => (u.fullname || '').toLowerCase() === loginField || (u.email || '').toLowerCase() === loginField);
   if (!user || user.password !== password) return res.status(401).json({ success: false, error: 'Invalid credentials (demo).' });
-  if (user.banned) return res.status(403).json({ success: false, error: 'Account is banned (demo).' });
+  if (user.banned || user.rejected || user.new_user) {
+    return res.status(403).json({
+      success: false,
+      pending: !user.rejected && !user.banned,
+      rejected: !!user.rejected,
+      error: user.rejected ? 'Account request declined (demo).' : 'Account pending approval (demo).',
+      user: safeUser(user),
+      user_id: user.id
+    });
+  }
   if (!user.verified && !['admin','coadmin','subadmin'].includes((user.role||'').toLowerCase())) {
-    return res.status(403).json({ success: false, error: 'Account pending approval (demo).' });
+    return res.status(403).json({ success: false, pending: true, error: 'Account pending approval (demo).', user: safeUser(user), user_id: user.id });
   }
   res.json({ success: true, token: tokenFor(user), user: safeUser(user) });
 });
@@ -296,5 +305,5 @@ app.get('/', (_req, res) => {
 app.listen(PORT, () => {
   console.log(`STI Archives DEMO running at http://localhost:${PORT}`);
   console.log('Mode: demo (no database, no external services)');
-  console.log('Demo accounts: Admin User/admin123, Co Admin/coadmin123, Student One/student123');
+  console.log('Demo accounts: Admin/admin123, Co Admin/coadmin123, Student/student123, Pending/pending123');
 });

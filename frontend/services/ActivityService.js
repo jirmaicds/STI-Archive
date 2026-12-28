@@ -1,7 +1,7 @@
 /**
  * Activity Service 
  * Handles activity logging and retrieval actions for admin
- * Updated for Vercel/Supabase backend
+ * Demo backend (in-memory, no database)
  */
 
 const ActivityService = {

@@ -1,18 +1,10 @@
-{
+﻿{
   "name": "sti-archives",
   "version": "1.0.0",
-  "description": "STI Archives Website with Supabase",
+  "description": "STI Archives demo project (no database, no production services)",
   "private": true,
   "scripts": {
-    "dev": "vercel dev",
-    "build": "echo 'Building...'",
-    "start": "vercel dev",
-    "deploy": "vercel --prod"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.39.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
   }
 }

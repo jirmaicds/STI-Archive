@@ -1,14 +1,10 @@
-// Debug flag for console logs
+﻿// Debug flag for console logs
         const DEBUG = false;
 
         // Current section tracking
         let currentSectionId = 'dashboard';
 
-// Initialize Supabase client
-        const SUPABASE_URL = "https://eopbqatvianrjkdbypvk.supabase.co";
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvcGJxYXR2aWFucmprZGJ5cHZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MzA4OTIsImV4cCI6MjA4OTEwNjg5Mn0.k9_xTbjwRdwAQJ9UgGGsosjLWywzxHuYOq-JbGeII8g";
-        // Supabase script creates global supabase object, just initialize it
-        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Demo mode: no Supabase client or database configured.
 
         // Utility functions needed early
         function extractLastname(fullname) {
@@ -312,7 +308,7 @@
 
             // Display RAF document
             if (user.raf_path) {
-                const rafUrl = "https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/uploads/Raf-edu_id/" + user.raf_path;
+                const rafUrl = null;
                 const rafExt = user.raf_path.split(".").pop().toLowerCase();
                 html += `<h4>RAF Document</h4>`;
                 if (["jpg", "jpeg", "png"].includes(rafExt)) {
@@ -326,7 +322,7 @@
 
             // Display Educator ID document
             if (user.educator_id) {
-                const eduUrl = "https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/uploads/Raf-edu_id/" + user.educator_id;
+                const eduUrl = null;
                 const eduExt = user.educator_id.split(".").pop().toLowerCase();
                 html += `<h4>Educator ID</h4>`;
                 if (["jpg", "jpeg", "png"].includes(eduExt)) {
@@ -1685,3 +1681,5 @@ if (modal.classList.contains('show')) {
                 }, 50);
             }
         }
+
+

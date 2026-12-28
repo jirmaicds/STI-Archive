@@ -1,11 +1,7 @@
-// Debug flag for console logs
+﻿// Debug flag for console logs
         const DEBUG = false;
 
-        // Initialize Supabase client
-        const SUPABASE_URL = "https://eopbqatvianrjkdbypvk.supabase.co";
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvcGJxYXR2aWFucmprZGJ5cHZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1MzA4OTIsImV4cCI6MjA4OTEwNjg5Mn0.k9_xTbjwRdwAQJ9UgGGsosjLWywzxHuYOq-JbGeII8g";
-        // Supabase script creates global supabase object, just initialize it
-        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Demo mode: no Supabase client or database configured.
 
 // Ensure global stub exists so early calls won't throw; real implementation overwrites later
 if (typeof window !== 'undefined' && typeof window.updateNotificationBadge === 'undefined') {
@@ -317,7 +313,7 @@ if (typeof window !== 'undefined' && typeof window.updateNotificationBadge === '
                      renderDoc('RAF Document', null, null, localData);
                  } else {
                      const userFolder = getUserFolder(user);
-                     const rafUrl = user.raf_path.startsWith('http') ? user.raf_path : `https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/uploads/${userFolder}_edu_id/${user.raf_path}`;
+                     const rafUrl = null;
                      renderDoc('RAF Document', rafUrl, user.raf_path.split('.').pop().toLowerCase());
                  }
              }
@@ -328,7 +324,7 @@ if (typeof window !== 'undefined' && typeof window.updateNotificationBadge === '
                      renderDoc('Educator ID', null, null, localData);
                  } else {
                      const userFolder = getUserFolder(user);
-                     const eduUrl = user.educator_id.startsWith('http') ? user.educator_id : `https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/uploads/${userFolder}_edu_id/${user.educator_id}`;
+                     const eduUrl = null;
                      renderDoc('Educator ID', eduUrl, user.educator_id.split('.').pop().toLowerCase());
                  }
              }
@@ -547,11 +543,11 @@ localStorage.setItem('allArticles', JSON.stringify(articles));
 renderAdminArticles();
 updateDashboardCounts();
 } else {
-console.error('âœ— Failed to load articles:', data.error || 'Unknown error');
+console.error('Ã¢Å“â€” Failed to load articles:', data.error || 'Unknown error');
 }
 })
 .catch(error => {
-if (DEBUG) console.log('âœ— Error fetching articles (server may be down):', error.message);
+if (DEBUG) console.log('Ã¢Å“â€” Error fetching articles (server may be down):', error.message);
 });
 }
 
@@ -567,11 +563,11 @@ if (data.success) {
 window.userUploadsData = data.uploads;
 renderUserUploads(data.uploads);
 } else {
-console.error('âœ— Failed to load user uploads:', data.error);
+console.error('Ã¢Å“â€” Failed to load user uploads:', data.error);
 }
 })
 .catch(error => {
-console.error('âœ— Error fetching user uploads:', error);
+console.error('Ã¢Å“â€” Error fetching user uploads:', error);
 });
 }
 
@@ -586,7 +582,7 @@ return;
 
 container.innerHTML = uploads.map(upload => {
 // Test PDF URL - hardcoded for testing
-const testPdfUrl = 'https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/Studies/Research/2023-2024/Cejes%20et%20al.pdf';
+const testPdfUrl = null;
 const pdfUrl = testPdfUrl;
 const hasPdf = pdfUrl && pdfUrl.length > 0;
 
@@ -762,7 +758,7 @@ return; // Don't open PDF when editing
 const uploads = window.userUploadsData || [];
 const upload = uploads.find(u => u.id === id);
 if (upload && upload.pdfUrl) {
-const testPdfUrl = 'https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/Studies/Research/2023-2024/Cejes%20et%20al.pdf';
+const testPdfUrl = null;
 const safeTitle = upload.title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 displayArticlePDF(testPdfUrl, safeTitle);
 }
@@ -778,7 +774,7 @@ const editBtn = uploadedArticle.querySelector('.edit-btn');
 const uploads = window.userUploadsData || [];
 const upload = uploads.find(u => u.id === id);
 const hasPdf = upload && upload.pdfUrl && upload.pdfUrl.length > 0;
-const testPdfUrl = 'https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/Studies/Research/2023-2024/Cejes%20et%20al.pdf';
+const testPdfUrl = null;
 
 if (uploadedArticle.classList.contains('editing')) {
 // Save changes
@@ -2712,35 +2708,21 @@ if (DEBUG) console.log('loadAdmins called - admins are loaded by loadUsers');
 }
 
 async function renderUserChart() {
-    // Fetch real user counts from Supabase filtered by user type
+    // Demo mode: count users from the demo API (no database).
     const counts = { shs: 0, college: 0, educator: 0, admin: 0 };
     try {
-      const { data, error } = await window.supabaseClient
-        .from('users')
-        .select('id, user_type, role');
-
-      if (!error && data) {
-        data.forEach(u => {
-          const type = (u.user_type || '').toLowerCase();
-          const role = (u.role || '').toLowerCase();
-          if (type === 'senior_high') counts.shs++;
-          else if (type === 'college') counts.college++;
-          else if (type === 'educator') counts.educator++;
-          else if (['admin', 'coadmin', 'subadmin'].includes(role)) counts.admin++;
-        });
-      }
-    } catch (e) {
-      console.warn('Failed to fetch user counts from Supabase, using fallback:', e.message);
-      const fallback = { shs: 0, college: 0, educator: 0, admin: 0 };
-      const localUsers = JSON.parse(localStorage.getItem('users')) || [];
-      localUsers.forEach(u => {
-        const t = (u.user_type || u.role || '').toLowerCase();
-        if (t === 'senior_high' || t === 'shs') fallback.shs++;
-        else if (t === 'college') fallback.college++;
-        else if (t === 'educator') fallback.educator++;
-        else if (['admin','coadmin','subadmin'].includes(t)) fallback.admin++;
+      const response = await fetch('/api/users');
+      const result = await response.json();
+      (result.users || []).forEach(u => {
+        const type = (u.user_type || '').toLowerCase();
+        const role = (u.role || '').toLowerCase();
+        if (type === 'senior_high') counts.shs++;
+        else if (type === 'college') counts.college++;
+        else if (type === 'educator') counts.educator++;
+        else if (['admin', 'coadmin', 'subadmin'].includes(role)) counts.admin++;
       });
-      return buildUserChart(fallback);
+    } catch (e) {
+      console.warn('Failed to fetch demo user counts:', e.message);
     }
     buildUserChart(counts);
 }
@@ -3725,7 +3707,7 @@ localStorage.setItem('adminArticles', JSON.stringify(articles));
 // Render the articles in admin uploads section
 renderAdminUploadsFromServer(articles);
 } else {
-console.error('âœ— Failed to load articles:', data.error || 'Unknown error');
+console.error('Ã¢Å“â€” Failed to load articles:', data.error || 'Unknown error');
 const adminContainer = document.getElementById('admin-uploaded-articles') || document.getElementById('uploaded-studies-articles');
 if (adminContainer) {
     adminContainer.innerHTML = '<p class="empty-state">Failed to load articles</p>';
@@ -4289,8 +4271,7 @@ alert('Preview functionality for Educator ID: ' + educatorId);
 }
 
 function previewRaf(rafPath) {
-// For testing, use a hardcoded PDF from Supabase
-rafPath = 'https://eopbqatvianrjkdbypvk.supabase.co/storage/v1/object/public/Studies/Santibanez%20et%20al.pdf';
+// Demo mode: preview local RAF files only
 if (!rafPath || rafPath === '') {
 alert('No RAF file available for preview.');
 return;
@@ -4589,7 +4570,7 @@ modal.classList.add('show');
 // Generate citation based on article data
 const article = el.closest('.article');
 const title = article.querySelector('h3').textContent;
-const authors = article.querySelector('.meta').textContent.split(' â€“ ')[0];
+const authors = article.querySelector('.meta').textContent.split(' Ã¢â‚¬â€œ ')[0];
 const year = new Date().getFullYear();
 // Default to APA
 switchCitationTab('APA');
@@ -5124,36 +5105,10 @@ async function renderDashboardUploadsChart(category = 'grade11') {
     let data = [0, 0, 0, 0];
 
     try {
-        // Fetch all approved user uploads to count by user type
-        const { data: uploads, error } = await window.supabaseClient
-            .from('user_uploads')
-            .select('*')
-            .eq('status', 'approved');
-
-        if (!error && uploads) {
-            const userIds = [...new Set(uploads.map(u => u.user_id).filter(Boolean))];
-            let typeCounts = { shs: 0, college: 0, educator: 0, admin: 0 };
-            if (userIds.length > 0) {
-                const { data: users } = await window.supabaseClient
-                    .from('users')
-                    .select('id, user_type, role')
-                    .in('id', userIds);
-                if (users) {
-                    users.forEach(u => {
-                        const t = (u.user_type || '').toLowerCase();
-                        const r = (u.role || '').toLowerCase();
-                        if (t === 'senior_high') typeCounts.shs++;
-                        else if (t === 'college') typeCounts.college++;
-                        else if (t === 'educator') typeCounts.educator++;
-                        else if (['admin','coadmin','subadmin'].includes(r)) typeCounts.admin++;
-                        // Don't default to SHS - leave as 0 if unknown type/role
-                    });
-                }
-            }
-            data = [typeCounts.shs, typeCounts.college, typeCounts.educator, typeCounts.admin];
-        }
+        // Demo mode: no upload database; show zeroed sample stats.
+        console.log('Demo mode: upload stats use placeholder values.');
     } catch (e) {
-        console.warn('Failed to fetch upload stats from Supabase:', e.message);
+        console.warn('Failed to render demo upload stats:', e.message);
     }
 
     const total = data.reduce((a, b) => a + b, 0);
@@ -5439,7 +5394,7 @@ function initSearchClearButtons() {
         btn.type = 'button';
         btn.className = 'search-clear-btn';
         btn.title = 'Clear search';
-        btn.textContent = '✕';
+        btn.textContent = 'âœ•';
         btn.style.marginLeft = '6px';
         btn.style.padding = '6px 8px';
         btn.style.border = '1px solid #ccc';
@@ -5890,7 +5845,7 @@ let isRealTimeEnabled = false; // Disabled - WebSocket server not integrated wit
 // Initialize WebSocket client using native browser WebSocket API
 function initWebSocketClient() {
 if (!isRealTimeEnabled) {
-if (DEBUG) console.log('âš ï¸ Real-time synchronization is disabled');
+if (DEBUG) console.log('Ã¢Å¡Â Ã¯Â¸Â Real-time synchronization is disabled');
 return;
 }
 
@@ -5900,19 +5855,19 @@ const wsUrl = `ws://${window.location.hostname}:5500/ws`;
 ws = new WebSocket(wsUrl);
 
 ws.onopen = function() {
-if (DEBUG) console.log('âœ… WebSocket connected');
+if (DEBUG) console.log('Ã¢Å“â€¦ WebSocket connected');
 handleWebSocketConnected();
 };
 
 ws.onclose = function() {
-if (DEBUG) console.log('âš ï¸ WebSocket disconnected');
+if (DEBUG) console.log('Ã¢Å¡Â Ã¯Â¸Â WebSocket disconnected');
 handleWebSocketDisconnected();
 // Try to reconnect after 3 seconds
 setTimeout(initWebSocketClient, 3000);
 };
 
 ws.onerror = function(error) {
-if (DEBUG) console.log('âš ï¸ WebSocket error:', error);
+if (DEBUG) console.log('Ã¢Å¡Â Ã¯Â¸Â WebSocket error:', error);
 };
 
 ws.onmessage = function(event) {
@@ -5937,23 +5892,23 @@ if (DEBUG) console.log('WebSocket message parse error:', e);
 }
 };
 } catch (error) {
-if (DEBUG) console.log('âš ï¸ Failed to initialize WebSocket:', error.message);
+if (DEBUG) console.log('Ã¢Å¡Â Ã¯Â¸Â Failed to initialize WebSocket:', error.message);
 }
 }
 
 // WebSocket event handlers
 function handleWebSocketConnected(data) {
-if (DEBUG) console.log('âœ“ WebSocket connected:', data);
+if (DEBUG) console.log('Ã¢Å“â€œ WebSocket connected:', data);
 showConnectionStatus(true);
 }
 
 function handleWebSocketDisconnected(data) {
-if (DEBUG) console.log('âœ— WebSocket disconnected:', data);
+if (DEBUG) console.log('Ã¢Å“â€” WebSocket disconnected:', data);
 showConnectionStatus(false);
 }
 
 function handleUserStateUpdate(data) {
-if (DEBUG) console.log('ðŸ“Š User state update received:', data);
+if (DEBUG) console.log('Ã°Å¸â€œÅ  User state update received:', data);
 // Reload users from localStorage
 loadUsers();
 // Update dashboard counts
@@ -5965,7 +5920,7 @@ renderSigningUpChart('day', null);
 }
 
 function handleUserStatusChange(data) {
-if (DEBUG) console.log('ðŸ”„ User status change received:', data);
+if (DEBUG) console.log('Ã°Å¸â€â€ž User status change received:', data);
 const { userId, action, user } = data;
 
 // Find and update the row in the current table
@@ -5982,7 +5937,7 @@ showRealTimeNotification(`User ${user.name} has been ${action}ed`);
 }
 
 function handleUserDeleted(data) {
-if (DEBUG) console.log('ðŸ—‘ï¸ User deletion received:', data);
+if (DEBUG) console.log('Ã°Å¸â€”â€˜Ã¯Â¸Â User deletion received:', data);
 const { userId } = data;
 
 // Remove the row from the current table
@@ -5999,7 +5954,7 @@ showRealTimeNotification('A user has been removed');
 }
 
 function handleUserAdded(data) {
-if (DEBUG) console.log('âž• User addition received:', data);
+if (DEBUG) console.log('Ã¢Å¾â€¢ User addition received:', data);
 const { user } = data;
 
 // Reload users to ensure consistency
@@ -6013,7 +5968,7 @@ showRealTimeNotification(`New user ${user.name} has been added`);
 }
 
 function handleUserModified(data) {
-if (DEBUG) console.log('âœï¸ User modification received:', data);
+if (DEBUG) console.log('Ã¢Å“ÂÃ¯Â¸Â User modification received:', data);
 const { userId, updates } = data;
 
 // Find and update the row in the current table
@@ -6027,7 +5982,7 @@ showRealTimeNotification('User information has been updated');
 }
 
 function handleBulkAction(data) {
-if (DEBUG) console.log('ðŸ“¦ Bulk action received:', data);
+if (DEBUG) console.log('Ã°Å¸â€œÂ¦ Bulk action received:', data);
 const { action, userIds } = data;
 
 // Reload users to ensure consistency
@@ -6041,7 +5996,7 @@ showRealTimeNotification(`Bulk action ${action} performed on ${userIds.length} u
 }
 
 function handleNotification(data) {
-if (DEBUG) console.log('ðŸ”” Notification received:', data);
+if (DEBUG) console.log('Ã°Å¸â€â€ Notification received:', data);
 const { notification } = data;
 
 // Add to notifications list
@@ -6052,7 +6007,7 @@ updateNotificationBadge();
 }
 
 function handleWebSocketError(error) {
-console.error('âœ— WebSocket error:', error);
+console.error('Ã¢Å“â€” WebSocket error:', error);
 showConnectionStatus(false);
 }
 
@@ -6148,11 +6103,11 @@ const indicator = document.getElementById('connection-status');
 if (connected) {
 indicator.style.backgroundColor = '#28a745';
 indicator.style.color = 'white';
-indicator.innerHTML = 'ðŸŸ¢ Real-time Sync Active';
+indicator.innerHTML = 'Ã°Å¸Å¸Â¢ Real-time Sync Active';
 } else {
 indicator.style.backgroundColor = '#dc3545';
 indicator.style.color = 'white';
-indicator.innerHTML = 'ðŸ”´ Real-time Sync Disconnected';
+indicator.innerHTML = 'Ã°Å¸â€Â´ Real-time Sync Disconnected';
 }
 }
 
@@ -6751,3 +6706,6 @@ const paginationDiv = document.getElementById(tbodyId.replace('-tbody', '-pagina
 paginationDiv.dataset.currentPage = page;
 paginateTable(tbodyId, 10);
 }
+
+
+

@@ -1,29 +1,25 @@
-// Frontend configuration for Vercel/Supabase backend
+// Frontend configuration for STI Archives demo (same-origin, no external backend)
 const config = {
-  // API Configuration
   api: {
-    // For local development, use localhost. For production, use empty string for relative URLs
-    baseUrl: 'http://localhost:3001',
+    baseUrl: '',
     timeout: 10000,
     endpoints: {
       register: '/api/auth/register',
       login: '/api/auth/login',
       profile: '/api/auth/profile',
       logout: '/api/auth/logout',
-      activate: '/api/auth/activate',
+      activate: '/api/auth/verify',
       forgotPassword: '/api/auth/forgot-password',
       resetPassword: '/api/auth/reset-password',
       verifyResetCode: '/api/auth/verify-reset-code',
       resetPasswordWithCode: '/api/auth/reset-password',
       approveUser: '/api/auth/approve-user',
-      // Activity endpoints
       activityLog: '/api/activity/log',
       activityLogs: '/api/activity/logs',
       activityCount: '/api/activity/count'
     }
   },
 
-  // UI Configuration
   ui: {
     theme: {
       primaryColor: '#007bff',
@@ -39,11 +35,10 @@ const config = {
     }
   },
 
-  // App Configuration
   app: {
-    name: 'STI Web Application',
+    name: 'STI Archives (Demo)',
     version: '1.0.0',
-    debug: process.env.NODE_ENV !== 'production',
+    debug: true,
     storageKeys: {
       token: 'sti_auth_token',
       user: 'sti_user_data'

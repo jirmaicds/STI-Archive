@@ -1,0 +1,13 @@
+Updates
+
+Dec 28, 2026
+
+I update the STI archive system from having supabase to make it as demo only.
+As I have no space on Supabase to create more project.
+
+What changed
+
+- Removed Supabase SQL schemas, migrations, storage, client credentials, and all database-dependent API handlers.
+- Replaced the backend with backend/server.js, an in-memory demo API serving the frontend and sample articles/users/carousel items.
+- File uploads and password reset are disabled in demo mode.
+- Static assets are in frontend/; no production configuration is included.

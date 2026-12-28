@@ -1,15 +1,8 @@
 # STI Archives — Demo Only
 
-A **demo-only** version of STI Archives. There is **no database**, no Supabase, no Vercel deployment, and no email service. All data lives in the demo server's memory and resets when the server restarts.
+A **demo-only** version of STI Archives. There is **no database** and no Supabase. All data lives in the demo server's memory and resets when the server restarts.
 
-## Run locally
-
-```bash
-npm install
-npm start
-```
-
-Open `http://localhost:3001` in your browser.
+Hosted at: https://sti-archive.vercel.app
 
 ## Demo accounts
 
@@ -22,11 +15,6 @@ Open `http://localhost:3001` in your browser.
 
 You can also register new demo accounts; they are stored only in memory until the server restarts.
 
-## What changed
-
-- Removed Supabase SQL schemas, migrations, storage, client credentials, and all database-dependent API handlers.
-- Replaced the backend with `backend/server.js`, an in-memory demo API serving the frontend and sample articles/users/carousel items.
-- File uploads and password reset are disabled in demo mode.
-- Static assets are in `frontend/`; no production configuration is included.
+For update notes, see [Docs/Updates.txt](Docs/Updates.txt).
 
 > Not intended for production use. Do not store real user data in this demo.

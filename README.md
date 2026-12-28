@@ -4,6 +4,10 @@ A **demo-only** version of STI Archives. There is **no database** and no Supabas
 
 Hosted at: https://sti-archive.vercel.app
 
+## Purpose
+
+Developed by ICT students, STI Archives provides a solution for students struggling with their research. It solves this problem by offering accessible ideas and inspiration from previous works to keep them motivated throughout the process.
+
 ## Demo accounts
 
 | Role | Name | Password |

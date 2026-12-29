@@ -1828,7 +1828,7 @@
                     <div class="auth-tab" id="signupTab" style="flex: 1; text-align: center; height: 50px; display: flex; align-items: center; justify-content: center;">Sign Up</div>
                 </div>
                 <form class="auth-form active" id="loginForm" autocomplete="off" method="POST" action="javascript:void(0);">
-                    <label for="login-email">username</label>
+                    <label for="login-email">Username</label>
                     <input type="text" id="login-email" placeholder="Enter your username" required maxlength="45">
                     <span id="login-email-error" class="error-message" style="display: none;"><i class="fas fa-exclamation-circle"></i> Please enter your username.</span>
                     <label for="login-password">Password</label>
@@ -2203,23 +2203,11 @@
         const loginPasswordInput = document.getElementById('login-password');
         const loginPasswordError = document.getElementById('login-password-error');
         
-        // Add capitalizeWords functionality to login fullname input
-        loginEmailInput.addEventListener('input', function() {
-            const capitalized = capitalizeWords(this.value);
-            if (this.value !== capitalized) {
-                this.value = capitalized;
-            }
-        });
-        
+        // Login email input (no auto-capitalization)
         function validateLoginEmail() {
             const fullname = loginEmailInput.value.trim();
             if (!fullname) {
                 loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your username.';
-                loginEmailError.style.display = 'block';
-                loginEmailInput.classList.add('input-error');
-                return false;
-            } else if (fullname.split(' ').length < 2) {
-                loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your full name (first and last name).';
                 loginEmailError.style.display = 'block';
                 loginEmailInput.classList.add('input-error');
                 return false;
@@ -2465,8 +2453,8 @@
             const users = await getUsers();
 
             // Then check users from users.json
-            // Demo: match active demo account by username (fullname)
-            const user = users.find(u => u.fullname === fullname && u.isactive === true);if (user) {
+            // Demo: match active demo account by username (fullname) - case-insensitive
+            const user = users.find(u => (u.fullname || '').toLowerCase() === fullname.toLowerCase() && u.isactive === true);if (user) {
                 if (user.password === password) {
                     localStorage.setItem('currentUser', JSON.stringify(user));
                     if (rememberMe) {

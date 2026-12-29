@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -874,14 +874,14 @@
             line-height: 1.6;
             max-width: 800px;
         }
-        /* âœ… CENTERED TEAM GRID */
+        /* ✅ CENTERED TEAM GRID */
         .team-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 32px;
             max-width: 1000px;
             padding: 0 15px;
-            margin: 0 auto; /* ðŸ”‘ THIS CENTERS THE GRID */
+            margin: 0 auto; /* 🔑 THIS CENTERS THE GRID */
         }
         .profile-card {
             display: flex;
@@ -928,7 +928,7 @@
             margin-top: 6px;
             text-align: center;
         }
-        /* ðŸ“± On very small screens: ensure single column */
+        /* 📱 On very small screens: ensure single column */
         @media (max-width: 480px) {
             .team-grid {
                 grid-template-columns: 1fr;
@@ -1186,14 +1186,14 @@
     <nav class="main-navbar" id="main-navbar">
         <div class="sti-logo">
             <div class="nav-left">
-                <a href="/Homepage.html"><img src="/frontend/assets/images/370044409_696741882497707_8408055328080058811_n.jpg" alt="STI Logo" ></a>
+                <a href="/frontend/pages/Homepage.html"><img src="/frontend/assets/images/370044409_696741882497707_8408055328080058811_n.jpg" alt="STI Logo" ></a>
                 <a href="#home"><span>ARCHIVES</span></a>
             </div>
         </div>
         <div style="flex:1"></div>
         <div class="nav-center">
             <div class="nav-item">
-                <a href="/library.html"><span class="nav-text">Library</span></a>
+                <a href="/frontend/pages/library.html"><span class="nav-text">Library</span></a>
             </div>
         </div>
         <div class="navbar-right user-nav-fixed">
@@ -1209,12 +1209,12 @@
 
 
             <ul>
-                <li><a href="/pfp.html"><i class="fa-solid fa-user"></i> <span class="text">Profile</span></a></li>
-                <li><a href="/library.html"><i class="fa-solid fa-book"></i> <span class="text">Library</span></a></li>
-                <li><a href="/myspace.html"><i class="fa-solid fa-feather-pointed"></i> <span class="text">Myspace</span></a></li>
-                <li><a href="/about.html"><i class="fa-solid fa-info-circle"></i> <span class="text">About Us</span></a></li>
+                <li><a href="/frontend/pages/pfp.html"><i class="fa-solid fa-user"></i> <span class="text">Profile</span></a></li>
+                <li><a href="/frontend/pages/library.html"><i class="fa-solid fa-book"></i> <span class="text">Library</span></a></li>
+                <li><a href="/frontend/pages/myspace.html"><i class="fa-solid fa-feather-pointed"></i> <span class="text">Myspace</span></a></li>
+                <li><a href="/frontend/pages/about.html"><i class="fa-solid fa-info-circle"></i> <span class="text">About Us</span></a></li>
                 <hr>
-                <li><a href="/index.html"><i class="fa-solid fa-sign-out-alt"></i> <span class="text">Sign out</span></a></li>
+                <li><a href="/frontend/pages/index.html"><i class="fa-solid fa-sign-out-alt"></i> <span class="text">Sign out</span></a></li>
             </ul>
         </div>
     </div>
@@ -1237,29 +1237,29 @@
                 <div class="featured-topics-header">FEATURED TOPICS</div>
                  <div class="featured-topics">
                      <span class="separator">|</span>
-                     <a href="/library.html?category=research">Research Papers</a>
+                     <a href="/frontend/pages/library.html?category=research">Research Papers</a>
                      <span class="separator">|</span>
-                     <a href="/library.html?category=capstone">Capstone Projects</a>
-                     <span class="separator">|</span>
-                 </div>
-                 <div class="featured-topics" style="margin-top: 10px;">
-                     <span class="separator">|</span>
-                     <a href="/library.html?topic=agriculture">Agriculture</a>
-                     <span class="separator">|</span>
-                     <a href="/library.html?topic=business">Business</a>
-                     <span class="separator">|</span>
-                     <a href="/library.html?topic=cosmetics">Cosmetics</a>
+                     <a href="/frontend/pages/library.html?category=capstone">Capstone Projects</a>
                      <span class="separator">|</span>
                  </div>
                  <div class="featured-topics" style="margin-top: 10px;">
                      <span class="separator">|</span>
-                     <a href="/library.html?topic=education">Education</a>
+                     <a href="/frontend/pages/library.html?topic=agriculture">Agriculture</a>
                      <span class="separator">|</span>
-                     <a href="/library.html?topic=environment">Environment</a>
+                     <a href="/frontend/pages/library.html?topic=business">Business</a>
                      <span class="separator">|</span>
-                     <a href="/library.html?topic=food">Food</a>
+                     <a href="/frontend/pages/library.html?topic=cosmetics">Cosmetics</a>
                      <span class="separator">|</span>
-                     <a href="/library.html?topic=technology">Technology</a>
+                 </div>
+                 <div class="featured-topics" style="margin-top: 10px;">
+                     <span class="separator">|</span>
+                     <a href="/frontend/pages/library.html?topic=education">Education</a>
+                     <span class="separator">|</span>
+                     <a href="/frontend/pages/library.html?topic=environment">Environment</a>
+                     <span class="separator">|</span>
+                     <a href="/frontend/pages/library.html?topic=food">Food</a>
+                     <span class="separator">|</span>
+                     <a href="/frontend/pages/library.html?topic=technology">Technology</a>
                      <span class="separator">|</span>
                  </div>
             </div>
@@ -1300,7 +1300,7 @@
                     </div>
                     <div class="feature-text">
                         <h3>Upload your project in seconds!</h3>
-                        <p>Share your research, capstone, or creative work with just a few clicks. No complicated steps â€” just drag, drop, and publish.</p>
+                        <p>Share your research, capstone, or creative work with just a few clicks. No complicated steps — just drag, drop, and publish.</p>
                     </div>
                 </div>
                 <div class="feature-item" data-animation="fade-up">
@@ -1324,7 +1324,7 @@
                 <div class="upload-cta-container">
                     <p class="subtitle">Don't let your effort sit in a folder. Share it, celebrate it, and let others learn from it.</p>
                     <div class="call-to-action">
-                        <button onclick="window.location.href='/pfp.html?section=myuploads'" style="padding: 12px 30px; background: #0057b8; color: #fff; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">Upload Now!</button>
+                        <button onclick="window.location.href='/frontend/pages/pfp.html?section=myuploads'" style="padding: 12px 30px; background: #0057b8; color: #fff; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">Upload Now!</button>
                     </div>
                 </div>
             </div>
@@ -1337,7 +1337,7 @@
     <!-- === UPLOAD MODAL === -->
     <div class="modal-backdrop" id="uploadModal">
         <div class="upload-modal">
-            <button class="close-btn">Ã—</button>
+            <button class="close-btn">×</button>
             <h2>Upload Files</h2>
             <div class="drop-zone" id="dropZone">
                 DROP FILE HERE OR CLICK TO UPLOAD
@@ -1396,7 +1396,7 @@
             }
         });
     </script>
-    <!-- âœ… FULL SEARCH LOGIC WITH localStorage -->
+    <!-- ✅ FULL SEARCH LOGIC WITH localStorage -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('search');

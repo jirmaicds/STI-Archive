@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "STI Archives demo project (no database, no production services)",
   "private": true,
-  "scripts": {
+"scripts": {
     "start": "node backend/server.js",
-    "dev": "node backend/server.js"
+    "dev": "node backend/server.js",
+    "auto-commit": "node scripts/auto-commit.js",
+    "auto-commit:once": "node scripts/auto-commit.js --once"
   }
 }

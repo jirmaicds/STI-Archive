@@ -3218,9 +3218,8 @@
                if (error.status !== 409) {
                    console.error('DEBUG: Error sending to server:', error);
                }
-           });
-          }
-        }}, 5000);
+            });
+        }
         function extractLastname(fullname) {
             const names = fullname.trim().split(/\s+/);
             if (names.length < 2) {

@@ -1,4 +1,4 @@
-﻿// Debug flag for console logs
+// Debug flag for console logs
         const DEBUG = false;
 
         // Current section tracking
@@ -32,35 +32,20 @@
             if (!Array.isArray(users)) users = [];
             const removedUsers = JSON.parse(localStorage.getItem('removedUsers')) || [];
             const filteredUsers = users.filter(u => !removedUsers.includes(u.user_id || u.id));
-            const signingUpUsers = filteredUsers.filter(u => !u.verified && !u.rejected && !u.banned);
-            const verifiedUsers = filteredUsers.filter(u => u.verified);
+            const verifiedUsers = filteredUsers.filter(u => u.verified && !u.banned);
             const notifications = [];
 
-            // Add notifications for signing up users
-            signingUpUsers.forEach(user => {
-                const id = `signup-${user.id}`;
-                notifications.push({
-                    id: id,
-                    type: 'new-user',
-                    typeText: 'New User Access Request',
-                    content: `${getUserName(user)} signed up!`,
-                    time: user.created_at ? new Date(user.created_at).toLocaleString() : 'Just now',
-                    timestamp: user.created_at ? new Date(user.created_at).getTime() : Date.now(),
-                    priority: 1 // Signing up first
-                });
-            });
-
-            // Add notifications for verified users (recent)
+            // Add notifications for recently joined demo accounts
             verifiedUsers.slice(-5).forEach(user => {
                 const id = `verified-${user.id}`;
                 notifications.push({
                     id: id,
                     type: 'new-user',
-                    typeText: 'New User Verified',
-                    content: `${getUserName(user)} was verified!`,
-                    time: user.verified_at ? new Date(user.verified_at).toLocaleString() : 'Recently',
-                    timestamp: user.verified_at ? new Date(user.verified_at).getTime() : Date.now() - 1000,
-                    priority: 2 // Verified second
+                    typeText: 'New Demo Account',
+                    content: `${getUserName(user)} joined the demo archive!`,
+                    time: user.created_at ? new Date(user.created_at).toLocaleString() : 'Recently',
+                    timestamp: user.created_at ? new Date(user.created_at).getTime() : Date.now() - 1000,
+                    priority: 1
                 });
             });
 
@@ -68,7 +53,7 @@
             const deletedNotifications = JSON.parse(localStorage.getItem('deletedNotifications')) || [];
             let filteredNotifications = notifications.filter(notif => !deletedNotifications.includes(notif.id));
 
-            // Sort by priority (signing up first), then by timestamp (newest first)
+            // Sort by timestamp (newest first)
             filteredNotifications.sort((a, b) => {
                 if (a.priority !== b.priority) {
                     return a.priority - b.priority; // Lower priority first
@@ -80,201 +65,16 @@
         }
 
         function updateUserStatus(userId, action, reason = "") {
-            // Handle case where userId might be undefined
-            if (typeof userId === "undefined" || userId === null || userId === "") {
-                // fallback to selected checkbox id if any
-                const selectedCheckbox = document.querySelector("#users .user-checkbox:checked");
-                if (selectedCheckbox) {
-                    userId = selectedCheckbox.getAttribute("data-user-id") || "";
-                }
-            }
-
             userId = userId !== null && userId !== undefined ? String(userId).trim() : "";
-            if (!userId) {
-                console.error("updateUserStatus called without valid userId", { userId, action });
-                alert("Error: User ID is missing or invalid. Please refresh the page and try again.");
-                return;
-            }
-            if (DEBUG) console.log("Updating user status for userId:", userId, "action:", action);
-            
-            // Get user email first
-            let users = JSON.parse(localStorage.getItem("users")) || [];
-            const user = users.find(u => String(u.id) === String(userId) || String(u.user_id) === String(userId));
-            const userEmail = user ? user.email : "";
-            
-            // Update localStorage first for immediate feedback
-            const userIndex = users.findIndex(u => String(u.id) === String(userId) || String(u.user_id) === String(userId));
-            if (userIndex !== -1) {
-                if (action === "accept") {
-                    users[userIndex].verified = true;
-                    users[userIndex].verified_at = new Date().toISOString();
-                    users[userIndex].rejected = false;
-                    users[userIndex].banned = false;
-                    users[userIndex].status = "verified";
-                    // Generate credentials if not already generated
-                    if (!users[userIndex].email) {
-                        users[userIndex].email = extractLastname(users[userIndex].name).toLowerCase() + "@clmb.sti.archives";
-                    }
-                    if (!users[userIndex].password) {
-                        users[userIndex].password = generatePassword();
-                    }
-                } else if (action === "reject") {
-                    users[userIndex].rejected = true;
-                    users[userIndex].verified = false;
-                    users[userIndex].banned = false;
-                    users[userIndex].status = "rejected";
-                    // Send rejection email
-                    fetch("/api/auth/reject-user/" + encodeURIComponent(userEmail), {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ reason: reason })
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (DEBUG) console.log("Rejection email sent:", data);
-                    })
-                    .catch(error => {
-                        console.error("Error sending rejection email:", error);
-                    });
-                }
-
-                localStorage.setItem("users", JSON.stringify(users));
-            }
-            
-            // Call backend API for accept actions to send emails
-            if (action === "accept" && userEmail) {
-                const endpoint = "/api/auth/approve-user/" + encodeURIComponent(userEmail);
-                
-                fetch(endpoint, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (DEBUG) console.log("Backend API response:", data);
-                })
-                .catch(error => {
-                    console.error("Error calling backend API:", error);
-                });
-            }
-            
-            if (DEBUG) console.log("Updated localStorage for user:", userId);
-            // Find the row
-            let currentRow = null;
-            const allTbodys = document.querySelectorAll("#users tbody");
-            for (let tbody of allTbodys) {
-                const rows = tbody.querySelectorAll("tr");
-                for (let row of rows) {
-                    const checkbox = row.querySelector(".user-checkbox");
-                    if (checkbox && checkbox.getAttribute("data-user-id") == userId) {
-                        currentRow = row;
-                        break;
-                    }
-                }
-                if (currentRow) break;
-            }
-            if (currentRow) {
-                if (DEBUG) console.log("Found currentRow");
-                // Clone the row
-                const clonedRow = currentRow.cloneNode(true);
-                if (DEBUG) console.log("Cloned row");
-                // Update the actions in clonedRow
-                const actionsTd = clonedRow.querySelector("td:last-child");
-                let newActions = "";
-                if (action === "accept") {
-                    newActions = `<div style="display: flex; flex-direction: column; gap: 4px;"><button class="btn btn-info btn-sm" onclick="openEditUserModal(this, '${userId}')">Edit</button><button class="btn btn-warning btn-sm" onclick="updateUserStatus('${userId}', 'reject')">Reject</button><button class="btn btn-danger btn-sm" onclick="updateUserStatus('${userId}', 'ban')">Ban</button><button class="btn btn-danger btn-sm" onclick="removeUser('${userId}', '${user.name}')">Remove</button></div>`;
-                } else if (action === "reject") {
-                    newActions = `<div style="display: flex; flex-direction: column; gap: 4px;"><button class="btn btn-info btn-sm" onclick="openEditUserModal(this, '${userId}')">Edit</button><button class="btn btn-success btn-sm" onclick="updateUserStatus('${userId}', 'accept')">Accept</button><button class="btn btn-danger btn-sm" onclick="removeUser('${userId}', '${user.name}')">Remove</button></div>`;
-                }
-                actionsTd.innerHTML = newActions;
-                if (DEBUG) console.log("Updated actions");
-                // Update the date in clonedRow
-                const dateTd = clonedRow.cells[7];
-                dateTd.textContent = formatDate(new Date().toISOString());
-                // Remove extra columns for target table
-                if (action === "reject") {
-                    clonedRow.removeChild(clonedRow.cells[8]); // status
-                    clonedRow.removeChild(clonedRow.cells[4]); // email
-                }
-                // Determine target tbody
-                let targetTbodyId = "";
-                if (action === "accept") {
-                    targetTbodyId = "verified-users-tbody";
-                } else if (action === "reject") {
-                    // Just remove the row, don't move to rejected table
-                    currentRow.remove();
-                    if (DEBUG) console.log("Removed rejected user from current table");
-                    return;
-                }
-                // Append to target tbody
-                const targetTbody = document.getElementById(targetTbodyId);
-                if (targetTbody) {
-                    targetTbody.appendChild(clonedRow);
-                    if (DEBUG) console.log("Appended to target tbody:", targetTbodyId);
-                }
-                // Remove from current
-                currentRow.remove();
-                if (DEBUG) console.log("Removed from current");
-            }
-            // Try to update server
-            if (DEBUG) console.log("updateUserStatus - userId:", userId, "action:", action);
+            if (!userId) return;
+            if (action !== 'ban' && action !== 'accept') return;
             fetch("/api/users/status", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ user_id: userId, action: action })
-            })
-            .then(response => {
-                if (DEBUG) console.log("Response status:", response.status);
-                return response.json();
-            })
-            .then(result => {
-                if (DEBUG) console.log("Server result:", result);
-                if (result.message) {
-                    if (DEBUG) console.log("Server updated successfully");
-                } else {
-                    console.error("Failed to update server:", result.error || "Unknown error");
-                }
-            })
-            .catch(error => {
-                console.error("Error updating server:", error);
-            });
-            // Always reload users
-            loadUsers().then(function() {
-                if (DEBUG) console.log("Users reloaded");
-                if (action === "accept" && user) {
-                    var email = user.personal_email || user.email;
-                    var subject = "Account Verified";
-                    var message = "Dear " + user.name + ",\\n\\n" +
-                        "Your account has been verified by the admin.\\n\\n" +
-                        "You can now log in using your registered email:\\n\\n" +
-                        "Email: " + email + "\\n\\n" +
-                        "If you did not set a password yet, please use the verification code sent to your email to create one.\\n\\n" +
-                        "Best regards,\\n" +
-                        "STI Archives Admin";
-    
-                    fetch("/api/auth/send-update-email", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ to_email: email, subject: subject, message: message })
-                    }).then(function(response) {
-                        return response.json();
-                    }).then(function(result) {
-                        if (result.message) {
-                            if (DEBUG) console.log("Verification email sent successfully");
-                        } else {
-                            console.error("Failed to send verification email:", result.error);
-                        }
-                    }).catch(function(error) {
-                        console.error("Error sending verification email:", error);
-                    });
-                }
-            }).catch(function() {
-                if (DEBUG) console.log("Load users failed, reloading page");
-                // Fallback if async fails
-                location.reload();
-            });
+            }).finally(() => { if (typeof loadUsers === 'function') loadUsers(); });
+            if (DEBUG) console.log("Updated user status (demo):", userId, action);
         }
-
         function previewUserDocs(userId) {
             // Find the user by ID
             const users = JSON.parse(localStorage.getItem("users")) || [];
@@ -439,7 +239,7 @@
         let currentFilters = {
             admins: { role: '', search: '', filterType: 'unified' },
             verified: { role: '', search: '', filterType: 'unified' },
-            'signing-up': { role: '', search: '', filterType: 'unified' },
+
             banned: { role: '', search: '', filterType: 'unified' }
         };
 
@@ -517,21 +317,14 @@
                 const date = formatDate(user.verified_at || user.created_at);
                 let actions = '';
                 const userId = user.user_id || user.id;
-                if (user.verified) {
+                if (user.verified && !user.banned_user) {
                     actions = `<div style="display: flex; flex-direction: column; gap: 4px;"><button class="btn btn-danger btn-sm" onclick="updateUserStatus('${userId}', 'ban')">Ban</button></div>`;
                 } else if (user.banned_user) {
                     actions = `<div style="display: flex; flex-direction: column; gap: 4px;"><button class="btn btn-success btn-sm" onclick="updateUserStatus('${userId}', 'accept')">Unban</button></div>`;
-                } else {
-                    actions = `
-                        <div style="display: flex; flex-direction: column; gap: 4px;">
-                            <button class="btn btn-success btn-sm" onclick="updateUserStatus('${userId}', 'accept')">Accept</button>
-                        </div>
-                    `;
                 }
                 let emailToUse = user.personal_email || user.email;
                 const rafEduIdCell = `<button class="view-pdf-btn" onclick="previewUserDocs('${userId}')">Preview</button>`;
-                const rowWithCheckboxAndActions = `<tr>
-                    <td><input type="checkbox" class="user-checkbox" data-user-id="${userId}"></td>
+                const rowWithoutCheckbox = `<tr>
                     <td>${getUserName(user)}</td>
                     <td>${emailToUse}</td>
                     <td>${formatRole(user.role)}</td>
@@ -541,25 +334,10 @@
                     <td>${rafEduIdCell}</td>
                     <td>${actions}</td>
                 </tr>`;
-                const rowWithoutCheckbox = `<tr>
-                    <td>${getUserName(user)}</td>
-                    <td>${emailToUse}</td>
-                    <td>${formatRole(user.role)}</td>
-                    <td>${user.grade || user.Grade || user.year_level || '-'}</td>
-                    <td>${user.Sec_Degr || '-'}</td>
-                    <td>${date}</td>
-                    <td>${rafEduIdCell}</td>
-                </tr>`;
 
-                // Status categorization for regular users only
-                const userStatus = getUserStatus(user);
-                if (userStatus === 'approved') {
-                    if (DEBUG) console.log('DEBUG: Adding verified user to table:', user.name, user.email);
-                    document.getElementById('verified-users-tbody').innerHTML += rowWithoutCheckbox;
-                } else if (userStatus === 'pending') {
-                    if (DEBUG) console.log('DEBUG: Adding signing-up user to table:', user.name, user.email);
-                    document.getElementById('signing-up-users-tbody').innerHTML += rowWithCheckboxAndActions;
-                }
+                // Demo mode: all active accounts are verified immediately on signup.
+                if (DEBUG) console.log('DEBUG: Adding verified user to table:', user.name, user.email);
+                document.getElementById('verified-users-tbody').innerHTML += rowWithoutCheckbox;
             });
 
             // Update counts
@@ -567,7 +345,6 @@
 
             // Apply pagination
             paginateTable('verified-users-tbody', 10);
-            paginateTable('signing-up-users-tbody', 10);
 
             console.log('loadUsers completed for subadmin');
             return users;
@@ -699,15 +476,8 @@
         }
         // Helper function for subadmin status detection
         function getUserStatus(user) {
-            if (user.new_user === true) return 'pending';
-            if (user.banned === true) return 'banned';
-            if (user.rejected === true) return 'rejected';
-            if (user.verified === true) return 'approved';
-            // Fallback
-            if (user.verified && !user.banned && !user.rejected) return 'approved';
-            if (user.banned) return 'banned';
-            if (user.rejected) return 'rejected';
-            return 'pending';
+            if (user.banned === true || user.banned_user === true) return 'banned';
+            return 'approved';
         }
 
         // Update dashboard counts
@@ -723,10 +493,10 @@
                     const countData = await response.json();
                     if (countData.success && countData.counts) {
                         const verifiedEl = document.getElementById('verified-users-count');
-                        const signingUpEl = document.getElementById('signing-up-users-count');
+                        const signingUpEl = null;
 
                         if (verifiedEl) verifiedEl.textContent = countData.counts.usersCount || 0;
-                        if (signingUpEl) signingUpEl.textContent = countData.counts.newSignups || 0;
+                        
                     }
                 }
             } catch (error) {
@@ -734,13 +504,13 @@
                 // Fallback to local calculation
                 if (!Array.isArray(users)) users = [];
                 const usersCount = users.filter(u => u.user_type === 'user').length;
-                const signingUpCount = users.filter(u => getUserStatus(u) === 'pending').length;
+                const signingUpCount = 0;
 
                 const verifiedEl = document.getElementById('verified-users-count');
-                const signingUpEl = document.getElementById('signing-up-users-count');
+                const signingUpEl = null;
 
                 if (verifiedEl) verifiedEl.textContent = usersCount;
-                if (signingUpEl) signingUpEl.textContent = signingUpCount;
+                
             }
         }
 
@@ -813,80 +583,6 @@
             });
         }
 
-        function renderSignupsChart() {
-            const ctx = document.getElementById('signing-up-chart');
-            if (!ctx) return;
-
-            const users = JSON.parse(localStorage.getItem('users')) || [];
-            const filteredUsers = users.filter(u => !u.verified && !u.rejected && !u.banned);
-            const now = new Date();
-            const labels = [];
-            const data = [];
-
-            // Generate data for last 7 days
-            for (let i = 6; i >= 0; i--) {
-                const date = new Date(now);
-                date.setDate(now.getDate() - i);
-                const dateStr = date.toISOString().split('T')[0];
-                const count = filteredUsers.filter(u => {
-                    const userDate = new Date(u.created_at || u.verified_at);
-                    return userDate.toISOString().split('T')[0] === dateStr;
-                }).length;
-                labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
-                data.push(count);
-            }
-
-            if (window.signingUpChart) {
-                window.signingUpChart.destroy();
-            }
-
-            const isDarkMode = document.body.classList.contains('dark-mode');
-            const textColor = isDarkMode ? '#ffffff' : '#000000';
-
-            window.signingUpChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'New Signups',
-                        data: data,
-                        borderColor: '#007bff',
-                        backgroundColor: 'rgba(0,123,255,0.1)',
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            labels: {
-                                color: textColor
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            ticks: {
-                                color: textColor
-                            }
-                        },
-                        y: {
-                            beginAtZero: true,  // Start from 0
-                            min: 0,
-                            max: 100,
-                            ticks: {
-                                color: textColor,
-                                stepSize: 10,  // Increments of 10: 0, 10, 20, ..., 100
-                                callback: value => Math.floor(value)  // Whole numbers
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
         function renderGaugeChart(canvasId, label, value, color) {
             const ctx = document.getElementById(canvasId);
             if (!ctx) return;
@@ -929,7 +625,6 @@
 
         function renderDashboardCharts() {
             renderUserStatsChart();
-            renderSignupsChart();
             renderGaugeChart('session-duration-gauge', 'Average Session Duration', 5, '#007bff');  // Initial value in hours
             // Start real-time updates for gauge
             startRealTimeGaugeUpdates();
@@ -973,12 +668,12 @@
             return date.toLocaleDateString('en-US', options);
         }
         function getStatus(createdAt) {
-            if (!createdAt) return 'Pending';
+            if (!createdAt) return 'approved';
             const now = new Date();
             const created = new Date(createdAt);
             const diffMs = now - created;
             const diffHours = diffMs / (1000 * 60 * 60);
-            return diffHours < 1 ? 'Just Now' : 'Pending';
+            return diffHours < 1 ? 'Just Now' : 'Active';
         }
         let timeChartType = 'line';
         function toggleTimeChartType() {
@@ -1368,9 +1063,6 @@ if (modal.classList.contains('show')) {
             if (section === 'verified') {
                 targetSection = 'users';
                 targetSubsection = 'verified-section';
-            } else if (section === 'signing-up') {
-                targetSection = 'users';
-                targetSubsection = 'signing-up-section';
             }
 
             if (targetSection) {
@@ -1681,5 +1373,6 @@ if (modal.classList.contains('show')) {
                 }, 50);
             }
         }
+
 
 

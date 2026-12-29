@@ -21,13 +21,15 @@ const db = {
   users: [
     { id: 1, fullname: 'Admin', email: 'admin@stiarchives.demo', password: 'admin123', role: 'admin', user_type: 'admin', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-01T00:00:00Z' },
     { id: 2, fullname: 'Co Admin', email: 'coadmin@stiarchives.demo', password: 'coadmin123', role: 'coadmin', user_type: 'coadmin', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-02T00:00:00Z' },
-    { id: 3, fullname: 'Student', email: 'student@stiarchives.demo', password: 'student123', role: 'user', user_type: 'user', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-03T00:00:00Z' },
-    { id: 4, fullname: 'Pending', email: 'pending@stiarchives.demo', password: 'pending123', role: 'pending', user_type: 'user', verified: false, new_user: true, rejected: false, banned: false, isactive: false, created_at: '2026-01-04T00:00:00Z' }
+    { id: 3, fullname: 'Student', email: 'student@stiarchives.demo', password: 'student123', role: 'user', user_type: 'user', verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: '2026-01-03T00:00:00Z' }
   ],
   articles: [
-    { id: 1, title: 'Smart Attendance System Using QR Codes', authors: 'Dela Cruz, J.; Santos, M.', category: 'Information Technology', strand: 'IT', level: 'College', program: 'BSIT', year: '2025', type: 'Capstone', summary: 'A demo capstone project showcasing a QR-based attendance workflow.', pdf_path: '', topic: 'Systems', created_at: '2026-02-01T00:00:00Z' },
-    { id: 2, title: 'Student Stress and Academic Performance', authors: 'Reyes, A.; Garcia, L.', category: 'Social Science', strand: 'HUMSS', level: 'Senior High', program: 'HUMSS', year: '2024', type: 'Research', summary: 'A sample study exploring stress factors among senior high school students.', pdf_path: '', topic: 'Education', created_at: '2026-02-10T00:00:00Z' },
-    { id: 3, title: 'IoT-Based Campus Energy Monitoring', authors: 'Lopez, K.; Tan, R.', category: 'Engineering', strand: 'STEM', level: 'College', program: 'BSCpE', year: '2026', type: 'Thesis', summary: 'Demo project for monitoring campus energy usage with IoT sensors.', pdf_path: '', topic: 'IoT', created_at: '2026-03-05T00:00:00Z' }
+    { id: 1, title: 'AI-Assisted Study Planner', authors: 'Bautista, R.; Cruz, T.', meta: 'Bautista, R.; Cruz, T. — 2023', category: 'Information Technology', strand: 'STEM', level: 'Senior High', program: 'Grade 12', year: '2023', type: 'Research', summary: 'A sample study on planning tools for senior high learners.', pdf_path: '/frontend/assets/demo/2023/sample-research-2023.pdf', pdfPath: '/frontend/assets/demo/2023/sample-research-2023.pdf', topic: 'technology', created_at: '2023-06-01T00:00:00Z' },
+    { id: 2, title: 'Student Stress and Academic Performance', authors: 'Reyes, A.; Garcia, L.', meta: 'Reyes, A.; Garcia, L. — 2024', category: 'Information Technology', strand: 'IT', level: 'College', program: 'BSIT', year: '2024', type: 'Capstone', summary: 'A sample capstone exploring stress factors and study habits.', pdf_path: '/frontend/assets/demo/2024/sample-capstone-2024.pdf', pdfPath: '/frontend/assets/demo/2024/sample-capstone-2024.pdf', topic: 'education', created_at: '2024-05-15T00:00:00Z' },
+    { id: 3, title: 'Water Conservation in Coastal Communities', authors: 'Mendoza, P.; Flores, S.', meta: 'Mendoza, P.; Flores, S. — 2024', category: 'Science', strand: 'STEM', level: 'Senior High', program: 'Grade 11', year: '2024', type: 'Research', summary: 'A sample survey of household water conservation practices.', pdf_path: '/frontend/assets/demo/2024/sample-research-2024.pdf', pdfPath: '/frontend/assets/demo/2024/sample-research-2024.pdf', topic: 'environment', created_at: '2024-09-20T00:00:00Z' },
+    { id: 4, title: 'Smart Attendance System Using QR Codes', authors: 'Dela Cruz, J.; Santos, M.', meta: 'Dela Cruz, J.; Santos, M. — 2025', category: 'Information Technology', strand: 'IT', level: 'College', program: 'BSIT', year: '2025', type: 'Research', summary: 'A demo research project showcasing a QR-based attendance workflow.', pdf_path: '/frontend/assets/demo/2025/sample-research-2025.pdf', pdfPath: '/frontend/assets/demo/2025/sample-research-2025.pdf', topic: 'technology', created_at: '2025-02-01T00:00:00Z' },
+    { id: 5, title: 'Campus Library Inventory Tracker', authors: 'Villanueva, D.; Ramos, C.', meta: 'Villanueva, D.; Ramos, C. — 2025', category: 'Information Technology', strand: 'IT', level: 'College', program: 'BSIT', year: '2025', type: 'Capstone', summary: 'A sample capstone for tracking library holdings and loans.', pdf_path: '/frontend/assets/demo/2025/sample-capstone-2025.pdf', pdfPath: '/frontend/assets/demo/2025/sample-capstone-2025.pdf', topic: 'education', created_at: '2025-07-10T00:00:00Z' },
+    { id: 6, title: 'IoT-Based Campus Energy Monitoring', authors: 'Lopez, K.; Tan, R.', meta: 'Lopez, K.; Tan, R. — 2026', category: 'Engineering', strand: 'STEM', level: 'College', program: 'BSCpE', year: '2026', type: 'Thesis', summary: 'Demo project for monitoring campus energy usage with IoT sensors.', pdf_path: '/frontend/assets/demo/2026/sample-thesis-2026.pdf', pdfPath: '/frontend/assets/demo/2026/sample-thesis-2026.pdf', topic: 'technology', created_at: '2026-03-05T00:00:00Z' }
   ],
   carousel: [
     { id: 1, title: 'STI Archives', description: 'Demo showcase of student research.', image: '/frontend/assets/images/STI Building.jpg', image_path: '/frontend/assets/images/STI Building.jpg', link: '#', button_text: 'Explore', is_active: true, display_order: 1 },
@@ -72,31 +74,25 @@ app.post('/api/auth/login', (req, res) => {
   if (!loginField || !password) return res.status(400).json({ success: false, error: 'Username/email and password are required' });
   const user = db.users.find(u => (u.fullname || '').toLowerCase() === loginField || (u.email || '').toLowerCase() === loginField);
   if (!user || user.password !== password) return res.status(401).json({ success: false, error: 'Invalid credentials (demo).' });
-  if (user.banned || user.rejected || user.new_user) {
-    return res.status(403).json({
-      success: false,
-      pending: !user.rejected && !user.banned,
-      rejected: !!user.rejected,
-      error: user.rejected ? 'Account request declined (demo).' : 'Account pending approval (demo).',
-      user: safeUser(user),
-      user_id: user.id
-    });
-  }
-  if (!user.verified && !['admin','coadmin','subadmin'].includes((user.role||'').toLowerCase())) {
-    return res.status(403).json({ success: false, pending: true, error: 'Account pending approval (demo).', user: safeUser(user), user_id: user.id });
+  if (user.banned || user.rejected) {
+    return res.status(403).json({ success: false, rejected: !!user.rejected, error: user.rejected ? 'Account declined in demo.' : 'Account banned in demo.' });
   }
   res.json({ success: true, token: tokenFor(user), user: safeUser(user) });
 });
 
 app.post('/api/auth/register', (req, res) => {
-  const { email, password, fullname, role } = req.body || {};
+  const body = req.body || {};
+  const email = body.email || body.personal_email;
+  const password = body.password;
+  const fullname = body.fullname || body.name;
+  const role = body.role || 'user';
   if (!email || !password || !fullname) return res.status(400).json({ success: false, error: 'Missing required fields' });
   if (db.users.some(u => (u.email||'').toLowerCase() === String(email).toLowerCase())) {
-    return res.status(400).json({ success: false, error: 'Email already exists (demo).' });
+    return res.status(409).json({ success: false, error: 'Email already exists (demo).' });
   }
-  const user = { id: nextId(db.users), email: String(email).toLowerCase(), password: String(password), fullname, role: role || 'pending', user_type: role || 'user', verified: false, new_user: true, rejected: false, banned: false, isactive: false, created_at: new Date().toISOString() };
+  const user = { id: nextId(db.users), email: String(email).toLowerCase(), password: String(password), fullname, role, user_type: role, verified: true, new_user: false, rejected: false, banned: false, isactive: true, created_at: new Date().toISOString() };
   db.users.push(user);
-  res.status(201).json({ success: true, message: 'Demo registration saved in memory (not persisted).', user: safeUser(user) });
+  res.status(201).json({ success: true, status: 'success', token: tokenFor(user), message: 'Demo account created in memory (not persisted).', user: safeUser(user) });
 });
 
 app.get('/api/auth/profile', (req, res) => {
@@ -105,38 +101,10 @@ app.get('/api/auth/profile', (req, res) => {
   res.json({ success: true, user: safeUser(user) });
 });
 
+app.post('/api/auth/logout', (_req, res) => res.json({ success: true, message: 'Logged out (demo).' }));
 app.post('/api/auth/forgot-password', (_req, res) => res.json({ success: true, message: 'Demo mode: password reset is not available.' }));
 app.post('/api/auth/verify-reset-code', (_req, res) => res.json({ success: false, error: 'Demo mode: password reset is not available.' }));
 app.post('/api/auth/reset-password', (_req, res) => res.json({ success: false, error: 'Demo mode: password reset is not available.' }));
-app.get('/api/auth/verify/:id', (_req, res) => res.json({ success: true, verified: true, message: 'Demo mode.' }));
-app.post('/api/auth/approve-user/:email', (req, res) => {
-  const u = db.users.find(x => (x.email||'').toLowerCase() === decodeURIComponent(req.params.email).toLowerCase());
-  if (u) { u.verified = true; u.new_user = false; u.role = u.role === 'pending' ? 'user' : u.role; u.isactive = true; }
-  res.json({ success: true, message: 'User approved (demo).' });
-});
-app.post('/api/auth/ban-user/:email', (req, res) => {
-  const u = db.users.find(x => (x.email||'').toLowerCase() === decodeURIComponent(req.params.email).toLowerCase());
-  if (u) { u.banned = true; }
-  res.json({ success: true, message: 'User banned (demo).' });
-});
-app.post('/api/auth/reject-user/:email', (req, res) => {
-  const u = db.users.find(x => (x.email||'').toLowerCase() === decodeURIComponent(req.params.email).toLowerCase());
-  if (u) { u.rejected = true; u.verified = false; u.new_user = false; }
-  res.json({ success: true, message: 'User rejected (demo).' });
-});
-app.post('/api/auth/reject-user', (req, res) => {
-  const email = (req.body && req.body.email) || '';
-  const u = db.users.find(x => (x.email||'').toLowerCase() === String(email).toLowerCase());
-  if (u) { u.rejected = true; u.verified = false; u.new_user = false; }
-  res.json({ success: true, message: 'User rejected (demo).' });
-});
-app.post('/api/auth/accept-user', (req, res) => {
-  const id = req.body && (req.body.userId || req.body.id);
-  const u = db.users.find(x => String(x.id) === String(id));
-  if (u) { u.verified = true; u.new_user = false; u.isactive = true; if (u.role === 'pending') u.role = 'user'; }
-  res.json({ success: true, message: 'User accepted (demo).' });
-});
-app.post('/api/auth/send-update-email', (_req, res) => res.json({ success: true, message: 'Demo mode: email not sent.' }));
 
 // --- Users ---
 app.get('/api/users/count', (_req, res) => {
@@ -145,7 +113,7 @@ app.get('/api/users/count', (_req, res) => {
     success: true,
     counts: {
       adminUsers: all.filter(u => ['admin','coadmin','subadmin'].includes(u.role)).length,
-      newSignups: all.filter(u => u.new_user === true).length,
+      newSignups: 0,
       bannedUsers: all.filter(u => u.banned === true).length,
       usersCount: all.filter(u => u.user_type === 'user' || !['admin','coadmin','subadmin'].includes(u.role)).length,
       verifiedUsers: all.filter(u => u.verified === true).length,
@@ -160,8 +128,8 @@ app.get('/api/users', (req, res) => {
   const search = (req.query.search || '').toLowerCase();
   let users = db.users.map(safeUser);
   if (search) users = users.filter(u => (u.fullname||'').toLowerCase().includes(search) || (u.email||'').toLowerCase().includes(search));
-  if (req.query.status === 'pending') users = users.filter(u => u.new_user);
-  if (req.query.status === 'approved') users = users.filter(u => u.verified && !u.new_user && !u.rejected && !u.banned);
+  if (req.query.status === 'pending') users = [];
+  if (req.query.status === 'approved') users = users.filter(u => u.verified && !u.banned);
   if (req.query.status === 'banned') users = users.filter(u => u.banned);
   res.json({ success: true, users: users.slice(offset, offset + limit), total: users.length, limit, offset });
 });
@@ -173,21 +141,28 @@ app.get('/api/users/:id', (req, res) => {
 });
 
 app.post('/api/users/status', (req, res) => {
-  const { userId, action } = req.body || {};
-  const u = db.users.find(x => String(x.id) === String(userId));
+  const body = req.body || {};
+  const id = body.userId || body.user_id || body.id;
+  const action = body.action;
+  const u = db.users.find(x => String(x.id) === String(id));
   if (u) {
-    if (action === 'accept') { u.verified = true; u.new_user = false; u.rejected = false; u.isactive = true; if (u.role === 'pending') u.role = 'user'; }
-    if (action === 'ban') { u.banned = true; }
-    if (action === 'unban') { u.banned = false; }
-    if (action === 'reject') { u.rejected = true; u.verified = false; u.new_user = false; }
+    if (action === 'unban') { u.verified = true; u.new_user = false; u.banned = false; u.isactive = true; }
+    if (action === 'ban') { u.banned = true; u.isactive = false; }
   }
-  res.json({ success: true, message: 'User status updated (demo).' });
+  res.json({ success: true, message: 'User status updated (demo).', user: u ? safeUser(u) : null });
 });
 
 function updateUser(req, res) {
-  const id = req.body.userId || req.body.user_id || req.body.id;
+  const body = req.body || {};
+  const id = body.userId || body.user_id || body.student_id || body.id;
   const u = db.users.find(x => String(x.id) === String(id));
-  if (u) Object.assign(u, req.body, { id: u.id, password: u.password });
+  if (u) {
+    const updates = { ...body };
+    if (updates.name !== undefined) updates.fullname = updates.name;
+    if (updates.role !== undefined && updates.admin_role === undefined) updates.user_type = updates.role;
+    delete updates.password;
+    Object.assign(u, updates, { id: u.id, password: u.password });
+  }
   res.json({ success: true, message: 'User updated (demo).', user: u ? safeUser(u) : null });
 }
 app.post('/api/users/update', updateUser);
@@ -206,8 +181,8 @@ app.put('/api/users', (req, res) => {
 app.post('/api/users/remove', (req, res) => {
   const id = req.body.userId || req.body.user_id || req.body.id;
   const i = db.users.findIndex(x => String(x.id) === String(id));
-  if (i >= 0) db.users.splice(i, 1);
-  res.json({ success: true, message: 'User removed (demo).' });
+  const removed = i >= 0 ? db.users.splice(i, 1)[0] : null;
+  res.json({ success: true, message: 'User removed (demo).', user: removed ? safeUser(removed) : null });
 });
 app.post('/api/users/add', (req, res) => {
   const { email, password, fullname, role } = req.body || {};
@@ -272,11 +247,13 @@ app.post('/api/pdf/upload', (_req, res) => res.status(501).json({ success: false
 app.post('/api/upload-article-pdf', (_req, res) => res.status(501).json({ success: false, error: 'File uploads are disabled in demo mode.' }));
 app.get('/api/studies-pdf', (req, res) => {
   const p = req.query.path || '';
-  // Demo: only allow serving local files from frontend/assets
   if (!p) return res.status(400).json({ success: false, error: 'Missing path' });
-  const safe = p.replace(/^\/+/, '');
-  const candidate = path.join(ROOT, safe);
-  if (fs.existsSync(candidate)) return res.sendFile(candidate);
+  const safe = p.replace(/^\/+/, '').replace(/^frontend\//, '');
+  const assetsDir = path.join(FRONTEND, 'assets');
+  const candidate = path.resolve(assetsDir, safe);
+  if (candidate.startsWith(assetsDir + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+    return res.sendFile(candidate);
+  }
   return res.status(404).json({ success: false, error: 'PDF not available in demo mode.' });
 });
 app.get('/api/activity/logs', (_req, res) => res.json({ success: true, logs: [] }));
@@ -305,5 +282,5 @@ app.get('/', (_req, res) => {
 app.listen(PORT, () => {
   console.log(`STI Archives DEMO running at http://localhost:${PORT}`);
   console.log('Mode: demo (no database, no external services)');
-  console.log('Demo accounts: Admin/admin123, Co Admin/coadmin123, Student/student123, Pending/pending123');
+  console.log('Demo accounts: Admin/admin123, Co Admin/coadmin123, Student/student123');
 });

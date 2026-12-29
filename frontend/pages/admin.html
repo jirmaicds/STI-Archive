@@ -1872,7 +1872,7 @@
                 height: 6px;
             }
             /* Resize labels for SHS, College, Teacher filters */
-            label[for^="verified-"], label[for^="signing-up-"], label[for^="banned-"] {
+            label[for^="verified-"], label[for^="banned-"] {
                 font-size: 12px;
             }
             /* Resize filter modal for phones */
@@ -3441,7 +3441,7 @@
     </div>
     <div class="header">
         <div style="display: flex; align-items: center;">
-            <button class="toggle-btn" id="toggle-btn">â˜°</button>
+            <button class="toggle-btn" id="toggle-btn">Ã¢ËœÂ°</button>
             <h1 id="page-title">Dashboard</h1>
         </div>
         <div class="header-right">
@@ -3463,11 +3463,7 @@
                     <h3>Admin Users</h3>
                     <p id="admin-users-count">0</p>
                 </div>
-                <div class="card user-card" data-section="signing-up">
-                    <h3>New Signups</h3>
-                    <p id="signing-up-users-count">0</p>
-                </div>
-                <div class="card user-card" data-section="banned">
+<div class="card user-card" data-section="banned">
                     <h3>Banned Users</h3>
                     <p id="banned-users-count">0</p>
                 </div>
@@ -3489,20 +3485,13 @@
                     </div>
                     <div class="pagination" id="verified-pagination" style="text-align: right; margin-top: 10px;"></div>
                 </div>
-                    <div class="graph-item" id="sgn-grph">
-                                                 <h4>New Signups</h4>
-                             <div class="chart-container" id="sgn-chart">
-                                 <canvas id="signing-up-chart"></canvas>
-                    </div>
-                    <div class="pagination" id="signing-up-pagination" style="text-align: right; margin-top: 10px;"></div>
-                </div>
                     <div class="graph-item" id="upld-grph">
                         <h4>Uploaded Studies</h4>
                         <div class="chart-container" id="upld-chart">
                             <canvas id="dashboard-uploadsChart" onclick="toggleDashboardUploadsChartType()" style="cursor: pointer;"></canvas>
                         </div>
                     </div>
-
+                </div>
                 </div>
             </div>
         </div>
@@ -3690,10 +3679,7 @@
                     <button class="nav-btn" data-section="verified">
                         <i class="fas fa-check-circle" style="margin-right: 8px;"></i>Verified
                     </button>
-                    <button class="nav-btn" data-section="signing-up">
-                        <i class="fas fa-clock" style="margin-right: 8px;"></i>Signups
-                    </button>
-                    <button class="nav-btn" data-section="banned">
+<button class="nav-btn" data-section="banned">
                         <i class="fas fa-ban" style="margin-right: 8px;"></i>Banned
                     </button>
                     <button class="nav-btn" data-section="admins">
@@ -3798,7 +3784,6 @@
                         <select id="status-filter-all" onchange="updateFilters('all')" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
                             <option value="">All Status</option>
                             <option value="verified">Verified</option>
-                            <option value="pending">Pending</option>
                             <option value="banned">Banned</option>
                         </select>
                         <select id="search-filter-all" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
@@ -3811,7 +3796,6 @@
                     </div>
                     <div class="bulk-actions" style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
                         <input type="checkbox" id="select-all-all-main" onclick="toggleSelectAll('all')">
-                        <button class="btn btn-success" onclick="bulkAction('all', 'accept')">Accept</button>
                         <button class="btn btn-danger" onclick="bulkAction('all', 'ban')">Ban</button>
                         <button class="btn btn-danger" onclick="bulkAction('all', 'remove')">Remove</button>
                     </div>
@@ -3880,60 +3864,7 @@
                         <div id="verified-users-pagination" class="pagination-controls" style="margin-top: 10px; text-align: center;"></div>
                     </div>
                 </div>
-                <!-- Signing Up Users Section -->
-                <div id="signing-up-section" class="user-subsection" style="--border-color: #ffc107; --header-color: #ffc107;">
-                    <div class="search-with-filters" style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
-                        <select id="role-filter-signing-up" onchange="updateFilters('signing-up')" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
-                            <option value="">All Roles</option>
-                            <option value="shs">SHS</option>
-                            <option value="college">College</option>
-                            <option value="educator">Educator</option>
-                        </select>
-                        <select id="grade-filter-signing-up" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
-                            <option value="">All Grades</option>
-                            <option value="11">Grade 11</option>
-                            <option value="12">Grade 12</option>
-                        </select>
-                        <select id="strand-filter-signing-up" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
-                            <option value="">All Strands</option>
-                            <option value="abm">ABM</option>
-                            <option value="itma wd">ITMAWD</option>
-                            <option value="stem">STEM</option>
-                        </select>
-                        <select id="degree-filter-signing-up" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
-                            <option value="">All Degrees</option>
-                            <option value="bsba">BSBA</option>
-                            <option value="bscs">BSCS</option>
-                            <option value="bsit">BSIT</option>
-                        </select>
-                        <select id="dept-filter-signing-up" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; display: none;">
-                            <option value="">All Depts</option>
-                            <option value="shs dept">SHS Dept</option>
-                            <option value="college dept">College Dept</option>
-                        </select>
-                        <select id="search-filter-signing-up" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
-                            <option value="unified">Unified Search</option>
-                            <option value="fullname" selected>Full Name</option>
-                            <option value="userid">User ID</option>
-                            <option value="email">Email</option>
-                        </select>
-                        <input type="text" placeholder="Search..." onkeyup="filterTable(this.value, 'signing-up', document.getElementById('search-filter-signing-up').value)" style="flex: 1; max-width: 270px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
-                    </div>
-                    <div class="bulk-actions" style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
-                        <input type="checkbox" id="select-all-signing-up-main" onclick="toggleSelectAll('signing-up')">
-                        <button class="btn btn-success" onclick="bulkAction('signing-up', 'accept')">Accept</button>
-                        <button class="btn btn-danger" onclick="bulkAction('signing-up', 'ban')">Ban</button>
-                        <button class="btn btn-danger" onclick="bulkAction('signing-up', 'remove')">Remove</button>
-                    </div>
-                    <div style="overflow-x: auto;">
-                        <table id="signing-up-users-table">
-                                                    <thead><tr><th><input type="checkbox" id="select-all-signing-up" onclick="toggleSelectAll('signing-up')"></th><th>ID</th><th>Full Name</th><th>Email</th><th>Role</th><th>Grade</th><th>Sec_Degr</th><th>Date Signed Up</th><th>Status</th><th>Raf/Edu_ID</th><th>Actions</th></tr></thead>
-                            <tbody id="signing-up-users-tbody"></tbody>
-                        </table>
-                        <div id="signing-up-users-pagination" class="pagination-controls" style="margin-top: 10px; text-align: center;"></div>
-                    </div>
-                </div>
-                <!-- Banned Users Section -->
+<!-- Banned Users Section -->
                 <div id="banned-section" class="user-subsection" style="--border-color: #dc3545; --header-color: #dc3545;">
                     
                     <div class="search-with-filters" style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
@@ -3975,7 +3906,6 @@
                     </div>
                     <div class="bulk-actions" style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
                             <input type="checkbox" id="select-all-banned-main" onclick="toggleSelectAll('banned')">
-                            <button class="btn btn-success" onclick="bulkAction('banned', 'accept')">Accept</button>
                             <button class="btn btn-danger" onclick="bulkAction('banned', 'remove')">Remove</button>
                     </div>
                     <div style="overflow-x: auto;">
@@ -4360,7 +4290,7 @@
                             <strong>Sub-Admin (User Approver)</strong>
                         </label>
                         <div style="margin-left: 24px; font-size: 12px; color: #666; padding: 5px 0;">
-                            Accept or reject user registrations. Manage pending user accounts.
+                            Demo helper role with limited admin access.
                         </div>
                     </div>
                 </div>
@@ -4405,4 +4335,5 @@
 </body>
 </html>
         
+
 

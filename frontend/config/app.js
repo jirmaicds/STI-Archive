@@ -8,12 +8,10 @@ const config = {
       login: '/api/auth/login',
       profile: '/api/auth/profile',
       logout: '/api/auth/logout',
-      activate: '/api/auth/verify',
       forgotPassword: '/api/auth/forgot-password',
       resetPassword: '/api/auth/reset-password',
       verifyResetCode: '/api/auth/verify-reset-code',
       resetPasswordWithCode: '/api/auth/reset-password',
-      approveUser: '/api/auth/approve-user',
       activityLog: '/api/activity/log',
       activityLogs: '/api/activity/logs',
       activityCount: '/api/activity/count'

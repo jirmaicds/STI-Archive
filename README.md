@@ -17,7 +17,6 @@ Authentication is demo-only (in-memory demo accounts, not real user accounts).
 | Admin | `Admin` | `admin123` |
 | Co-Admin | `Co Admin` | `coadmin123` |
 | Student | `Student` | `student123` |
-| Pending | `Pending` | `pending123` |
 
 You can also register new demo accounts; they are stored only in memory until the server restarts.
 

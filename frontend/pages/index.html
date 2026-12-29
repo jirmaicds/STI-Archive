@@ -1,4 +1,4 @@
-﻿    <!--Index.html-->
+    <!--Index.html-->
     <!DOCTYPE html>
     <html lang="en">
     <head>
@@ -962,26 +962,6 @@
             .dark-mode .file-display {
                 background: #fff;
             }
-            /* Dark mode for signup credentials */
-            .dark-mode #signupCredentials {
-                background: #1a2636;
-                color: #e2e8f0;
-            }
-            .dark-mode #signupCredentials h3 {
-                color: #ffd700;
-            }
-            .dark-mode #signupCredentials label {
-                color: #e2e8f0;
-            }
-            .dark-mode #signupCredentials #cred-name,
-            .dark-mode #signupCredentials #cred-email {
-                color: #ffd700;
-            }
-            .dark-mode #signupCredentials #cred-password {
-                background: #232f41;
-                color: #ffd700;
-                border: 1px solid #374151;
-            }
             .dark-mode .centered-text {
                 color: #ffe;
                 text-shadow: 0 2px 8px #000c;
@@ -1848,9 +1828,9 @@
                     <div class="auth-tab" id="signupTab" style="flex: 1; text-align: center; height: 50px; display: flex; align-items: center; justify-content: center;">Sign Up</div>
                 </div>
                 <form class="auth-form active" id="loginForm" autocomplete="off" method="POST" action="javascript:void(0);">
-                    <label for="login-email">Full Name</label>
-                    <input type="text" id="login-email" placeholder="Enter your full name" required maxlength="45">
-                    <span id="login-email-error" class="error-message" style="display: none;"><i class="fas fa-exclamation-circle"></i> Please enter your full name.</span>
+                    <label for="login-email">username</label>
+                    <input type="text" id="login-email" placeholder="Enter your username" required maxlength="45">
+                    <span id="login-email-error" class="error-message" style="display: none;"><i class="fas fa-exclamation-circle"></i> Please enter your username.</span>
                     <label for="login-password">Password</label>
                     <div class="password-container">
                         <input type="password" id="login-password" placeholder="Enter your password" required maxlength="64">
@@ -1981,58 +1961,6 @@
                         <p style="font-size: 14px; text-align: center; margin: 10px 0 0 0;">Already have an Account? <a href="#" id="switchToLogin" style="color: #0057b8; text-decoration: none;">Log in</a></p>
                     </div>
                 </form>
-
-                <!-- WAITING FOR VERIFICATION -->
-                <div class="auth-form" id="waitingVerification" style="display: none; flex-direction: column; gap: 20px; text-align: center;">
-                    <div style="margin-bottom: 10px;">
-                        <h3 style="color: #0057b8; margin-bottom: 15px;">Please wait for admin to verify your credentials.</h3>
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Your account has been submitted for verification. An admin will review your information and send login credentials via email once approved.</p>
-                    </div>
-
-                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
-                            <div class="spinner" style="width: 20px; height: 20px; border: 2px solid #f3f3f3; border-top: 2px solid #0057b8; border-radius: 50%; animation: spin 1s linear infinite;"></div>
-                            <span style="color: #666; font-size: 14px;">Checking verification status...</span>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 20px;">
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">You will receive an email with your login details once verified.</p>
-                        <p style="font-size: 14px; margin-bottom: 10px;"><a href="#" onclick="backToSignup()" style="color: #0057b8; text-decoration: none;">back to sign up</a></p>
-                        <button onclick="backToLogin()" style="background: #0057b8; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px;">Continue LogIn</button>
-                    </div>
-                </div>
-
-                <!-- SIGNUP CREDENTIALS DISPLAY -->
-                <div class="auth-form" id="signupCredentials" style="display: none; flex-direction: column; gap: 20px; text-align: center;">
-                    <div style="margin-bottom: 10px;">
-                        <h3 style="color: #0057b8; margin-bottom: 15px;">Account Verified!</h3>
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Your account has been approved. Please save these credentials for login.</p>
-                    </div>
-
-                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Name:</label>
-                            <div id="cred-name" style="font-size: 16px; color: #0057b8; margin-top: 5px;"></div>
-                        </div>
-
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Email:</label>
-                            <div id="cred-email" style="font-size: 16px; color: #0057b8; margin-top: 5px; word-break: break-all;"></div>
-                        </div>
-
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Password:</label>
-                            <div id="cred-password" style="font-size: 16px; color: #0057b8; margin-top: 5px; font-family: monospace; background: #fff; padding: 8px; border-radius: 4px; border: 1px solid #ddd;"></div>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 20px;">
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">âš ï¸ <strong>Important:</strong> Keep these credentials secure. You will need them to log in.</p>
-                        <button onclick="backToLogin()" style="background: #0057b8; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px;">Back to Login</button>
-                    </div>
-                </div>
-        </div>
         
 
 
@@ -2169,32 +2097,6 @@
                 <div id="raf-preview-content" style="margin-top: 15px;"></div>
             </div>
         </div>
-        <!-- Generated Account Modal -->
-        <div id="generatedAccountModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Generated Account Details</h2>
-                    <span class="close-modal" onclick="closeGeneratedModal()">&times;</span>
-                </div>
-                <div class="modal-body">
-                    <p>Your account has been generated. Please save these credentials. Your account will be pending approval by an admin.</p>
-                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Email:</label>
-                            <div id="gen-email" style="font-size: 16px; color: #0057b8; margin-top: 5px; word-break: break-all;"></div>
-                        </div>
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Password:</label>
-                            <div id="gen-password" style="font-size: 16px; color: #0057b8; margin-top: 5px; font-family: monospace; background: #fff; padding: 8px; border-radius: 4px; border: 1px solid #ddd;"></div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">âš ï¸ <strong>Important:</strong> Keep these credentials secure. You will be able to log in once approved.</p>
-                        <button onclick="closeGeneratedModal()" style="background: #0057b8; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 16px; font-weight: 600; cursor: pointer;">OK</button>
-                    </div>
-                </div>
-            </div>
-        </div>
         <!-- >>> NEW: Success Login Modal (Top Right) -->
         <div id="successLoginModal" class="success-login-modal" style="display: none;">
             <p>Successfully logged in!</p>
@@ -2202,62 +2104,6 @@
         <!-- >>> NEW: Reset Sent Modal (Top Right) -->
         <div id="resetSentModal" class="reset-sent-modal">
             <p>Password reset code sent! Check your email.</p>
-        </div>
-        <!-- Generated Account Modal -->
-        <div id="generatedAccountModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Your Account Has Been Granted Access!</h2>
-                    <span class="close-modal" onclick="closeGeneratedAccountModal()">&times;</span>
-                </div>
-                <div class="modal-body">
-                    <p>Congratulations! Your account has been approved by the admin. Here are your login credentials:</p>
-                    <p style="color: #0057b8; font-size: 16px; font-weight: bold; text-align: center; margin-bottom: 20px;">You have been granted access to our website.</p>
-                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Email:</label>
-                            <div id="gen-acc-email" style="font-size: 16px; color: #0057b8; margin-top: 5px; word-break: break-all;"></div>
-                        </div>
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Password:</label>
-                            <div id="gen-acc-password" style="font-size: 16px; color: #0057b8; margin-top: 5px; font-family: monospace; background: #fff; padding: 8px; border-radius: 4px; border: 1px solid #ddd;"></div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">âš ï¸ <strong>Important:</strong> Keep these credentials secure. You can now log in to access our website.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Generated Account Modal -->
-        <div id="generatedAccountModal" class="modal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Your Account Has Been Granted Access!</h2>
-                    <span class="close-modal" onclick="closeGeneratedAccountModal()">&times;</span>
-                </div>
-                <div class="modal-body">
-                    <div style="text-align: center; margin-bottom: 20px;">
-                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-                            <h3 style="margin: 0; font-size: 18px;">Your account has been created and you have been granted access to our website!</h3>
-                        </div>
-                        <p style="color: #333; font-size: 16px; margin-bottom: 20px;">Congratulations! Your account has been approved by the admin. Here are your login credentials:</p>
-                    </div>
-                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #e0e0e0;">
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Email:</label>
-                            <div id="gen-acc-email" style="font-size: 16px; color: #0057b8; margin-top: 5px; word-break: break-all;"></div>
-                        </div>
-                        <div style="margin-bottom: 15px;">
-                            <label style="font-weight: 600; color: #333;">Password:</label>
-                            <div id="gen-acc-password" style="font-size: 16px; color: #0057b8; margin-top: 5px; font-family: monospace; background: #fff; padding: 8px; border-radius: 4px; border: 1px solid #ddd;"></div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">âš ï¸ <strong>Important:</strong> Keep these credentials secure. You can now log in to access our website.</p>
-                    </div>
-                </div>
-            </div>
         </div>
         <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -2368,7 +2214,7 @@
         function validateLoginEmail() {
             const fullname = loginEmailInput.value.trim();
             if (!fullname) {
-                loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your full name.';
+                loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your username.';
                 loginEmailError.style.display = 'block';
                 loginEmailInput.classList.add('input-error');
                 return false;
@@ -2514,7 +2360,7 @@
             let hasErrors = false;
             // Full name validation (no email regex needed)
             if (!email) {
-                loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your full name.';
+                loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Please enter your username.';
                 loginEmailError.style.display = 'block';
                 loginEmailInput.classList.add('input-error');
                 hasErrors = true;
@@ -2561,20 +2407,9 @@
                     });
                     clearTimeout(timeoutId);
                     
-                    const data = await response.json();
-                    
-                    // Check if account is pending approval
-                    if (data.pending) {
-                        // Show waiting for verification screen
-                        const userId = data.user?.user_id || data.user_id || data.id;
-                        sessionStorage.setItem('pendingVerificationUserId', userId);
-                        showWaitingForVerification(userId);
-                        return;
-                    }
-                    
-                    // Check if account was rejected
+                    const data = await response.json();// Check if account was rejected
                     if (data.rejected) {
-                        messageDiv.innerHTML = '<span style="color: #dc3545;"><i class="fas fa-times-circle"></i> Your account request has been declined. Please contact the administrator for more information.</span>';
+                        messageDiv.innerHTML = '<span style="color: #dc3545;"><i class="fas fa-times-circle"></i> This demo account is disabled. Please contact the administrator.</span>';
                         messageDiv.style.display = 'block';
                         return;
                     }
@@ -2631,28 +2466,8 @@
             const users = await getUsers();
 
             // Then check users from users.json
-            // Use fullname field and isactive for proper approval flow
-            const user = users.find(u => u.fullname === fullname && u.isactive === true);
-
-            // Check if user exists but is not active (pending approval)
-            const pendingUser = users.find(u => u.fullname === fullname && u.isactive === false && !u.rejected && !u.banned);
-            const rejectedUser = users.find(u => u.fullname === fullname && u.rejected === true);
-            
-            if (rejectedUser) {
-                messageDiv.innerHTML = '<span style="color: #dc3545;"><i class="fas fa-times-circle"></i> Your account request has been declined. Please contact the administrator for more information.</span>';
-                messageDiv.style.display = 'block';
-                return;
-            }
-            
-            if (pendingUser) {
-                // Show waiting for verification screen
-                const userId = pendingUser.user_id || pendingUser.id;
-                sessionStorage.setItem('pendingVerificationUserId', userId);
-                showWaitingForVerification(userId);
-                return;
-            }
-             
-            if (user) {
+            // Demo: match active demo account by username (fullname)
+            const user = users.find(u => u.fullname === fullname && u.isactive === true);if (user) {
                 if (user.password === password) {
                     localStorage.setItem('currentUser', JSON.stringify(user));
                     if (rememberMe) {
@@ -3333,7 +3148,8 @@
              existingUsers.push(newUser);
            }
             localStorage.setItem('users', JSON.stringify(existingUsers));
-           // Demo mode: file upload storage is disabled.
+
+           // Demo mode: file upload storage is disabled.
            const filePath = null;
 
            // Create JSON data for server (without file binary data)
@@ -3405,56 +3221,17 @@
            .then(data => {
                console.log('DEBUG: Server response:', data);
                if (data.status === 'success' || data.message) {
-                   console.log('DEBUG: Signup successful');
-                    // Check if account is pending approval
-                    if (data.pending) {
-                        // Show waiting for verification screen (email already sent by backend)
-                        sessionStorage.setItem('pendingVerificationUserId', data.user.id);
-                        console.log('DEBUG: Showing waiting verification for pending user userId:', data.user.id);
-
-                        // Clear signup form data from sessionStorage
-                        sessionStorage.removeItem('signupFormData');
-
-                        // Show waiting for verification message
-                        showWaitingForVerification(data.user.id);
-                       
-                       // Reset form
-                       document.getElementById('signupForm').reset();
-                       document.getElementById('gradeGroup').style.display = 'none';
-                       document.getElementById('signup-grade').disabled = true;
-                       document.getElementById('sectionGroup').style.display = 'none';
-                       document.getElementById('signup-section').disabled = true;
-                       document.getElementById('rafGroup').style.display = 'none';
-                       document.getElementById('signup-raf-error').style.display = 'none';
-                       return;
-                   }
-                   // For admin/coadmin, auto-login
+                   console.log('DEBUG: Signup successful');// Demo signup: account is active immediately; auto-login and enter the demo library.
                    if (data.token) {
+                       localStorage.setItem('sti_auth_token', data.token);
                        localStorage.setItem('token', data.token);
+                       localStorage.setItem('currentUser', JSON.stringify(data.user));
                        localStorage.setItem('user', JSON.stringify(data.user));
+                       sessionStorage.removeItem('signupFormData');
                        window.location.href = 'Homepage.html';
                        return;
                    }
-                    // If we got here, signup was successful - show waiting for verification
-                    // Store user_id for verification polling
-                    sessionStorage.setItem('pendingVerificationUserId', data.user.id);
-                    console.log('DEBUG: Showing waiting verification for userId:', data.user.id);
-
-                    // Clear signup form data from sessionStorage
-                    sessionStorage.removeItem('signupFormData');
-
-                    // Show waiting for verification message
-                    showWaitingForVerification(data.user.id);
-                   
-                   // Reset form
-                   document.getElementById('signupForm').reset();
-                   document.getElementById('gradeGroup').style.display = 'none';
-                   document.getElementById('signup-grade').disabled = true;
-                   document.getElementById('sectionGroup').style.display = 'none';
-                   document.getElementById('signup-section').disabled = true;
-                   document.getElementById('rafGroup').style.display = 'none';
-                   document.getElementById('signup-raf-error').style.display = 'none';
-               } else {
+                                   } else {
                    console.error('DEBUG: Signup failed:', data.error);
                    document.getElementById('signup-message').innerHTML = '<span style="color: red;">' + (data.error || 'Registration failed') + '</span>';
                    document.getElementById('signup-message').style.display = 'block';
@@ -3467,166 +3244,7 @@
                }
            });
           }
-        }
-
-        // Function to show signup credentials
-        function showSignupCredentials() {
-            const credentials = JSON.parse(sessionStorage.getItem('signupCredentials'));
-            if (!credentials) return;
-
-            // Hide signup form and show credentials
-            document.getElementById('signupForm').style.display = 'none';
-            document.getElementById('signupCredentials').style.display = 'flex';
-
-            // Populate credentials
-            document.getElementById('cred-email').textContent = credentials.email;
-            document.getElementById('cred-password').textContent = credentials.password;
-            document.getElementById('cred-name').textContent = credentials.name;
-        }
-
-        // Function to show waiting for verification message
-        function showWaitingForVerification(userId) {
-            // Hide signup form and show waiting message
-            document.getElementById('signupForm').style.display = 'none';
-            document.getElementById('waitingVerification').style.display = 'flex';
-            // Hide login and signup tabs
-            document.getElementById('loginTab').style.display = 'none';
-            document.getElementById('signupTab').style.display = 'none';
-            // Store user_id for polling
-            sessionStorage.setItem('pendingVerificationUserId', userId);
-            // Start polling for verification status
-            startVerificationPolling(userId);
-        }
-
-        // Function to poll for verification status
-        function startVerificationPolling(userId) {
-            console.log('DEBUG: Starting verification polling for userId:', userId);
-            // Clear any existing polling
-            const existingInterval = sessionStorage.getItem('verificationPollInterval');
-            if (existingInterval) {
-                clearInterval(parseInt(existingInterval));
-                sessionStorage.removeItem('verificationPollInterval');
-            }
-            const pollInterval = setInterval(async () => {
-                try {
-                    console.log('DEBUG: Polling verification for userId:', userId);
-                    const response = await fetch(`/api/auth/verify/${userId}`);
-                    console.log('DEBUG: Poll response status:', response.status);
-                    if (response.ok) {
-                        const user = await response.json();
-                        console.log('DEBUG: User data from server:', user);
-                        if (user.isactive) {
-                            console.log('DEBUG: User active, showing approval message');
-                            clearInterval(pollInterval);
-                            sessionStorage.removeItem('verificationPollInterval');
-                            sessionStorage.removeItem('pendingVerificationUserId');
-                            // Show account approved message
-                            showAccountApprovedMessage();
-                        } else {
-                            console.log('DEBUG: User not yet verified');
-                        }
-                    } else {
-                        console.log('DEBUG: Poll response not ok');
-                    }
-                } catch (error) {
-                    console.error('Error checking verification status:', error);
-                    // Fallback to localStorage check
-                    const users = JSON.parse(localStorage.getItem('users')) || [];
-                    const localUser = users.find(u => String(u.id) === String(userId) || String(u.student_id) === String(userId) || String(u.user_id) === String(userId));
-                    console.log('DEBUG: Local user found:', localUser);
-                    if (localUser && localUser.isactive) {
-                        console.log('DEBUG: Local user active, showing approval message');
-                        clearInterval(pollInterval);
-                        sessionStorage.removeItem('verificationPollInterval');
-                        sessionStorage.removeItem('pendingVerificationUserId');
-                        showAccountApprovedMessage();
-                    }
-                }
-            }, 5000); // Check every 5 seconds
-            // Store the interval ID
-            sessionStorage.setItem('verificationPollInterval', pollInterval.toString());
-        }
-
-        // Function to show waiting for verification screen
-        function showWaitingForVerification(userId) {
-            console.log('DEBUG: Showing waiting verification screen for userId:', userId);
-            // Hide all auth forms and show waiting screen
-            document.querySelectorAll('.auth-form').forEach(form => form.style.display = 'none');
-            document.getElementById('waitingVerification').style.display = 'flex';
-
-            // Start polling for verification status
-            startVerificationPolling(userId);
-        }
-
-        // Function to show account approved message
-        function showAccountApprovedMessage() {
-            // Hide waiting verification screen
-            document.getElementById('waitingVerification').style.display = 'none';
-            // Restore login and signup tabs
-            document.getElementById('loginTab').style.display = 'flex';
-            document.getElementById('signupTab').style.display = 'flex';
-            // Show a success message instead of modal
-            const messageDiv = document.createElement('div');
-            messageDiv.style.position = 'fixed';
-            messageDiv.style.top = '20px';
-            messageDiv.style.right = '20px';
-            messageDiv.style.background = '#00aa00';
-            messageDiv.style.color = '#fff';
-            messageDiv.style.padding = '16px 24px';
-            messageDiv.style.borderRadius = '8px';
-            messageDiv.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-            messageDiv.style.zIndex = '10002';
-            messageDiv.style.maxWidth = '400px';
-            messageDiv.innerHTML = '<p style="margin: 0; font-size: 1rem; font-weight: 600;">Account approved! Check your email for login credentials.</p>';
-            document.body.appendChild(messageDiv);
-            // Remove after 5 seconds
-            setTimeout(() => {
-                if (messageDiv.parentNode) {
-                    messageDiv.parentNode.removeChild(messageDiv);
-                }
-            }, 5000);
-        }
-
-        // Function to close generated account modal
-        function closeGeneratedAccountModal() {
-            document.getElementById('generatedAccountModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        // Function to proceed to login
-        function proceedToLogin() {
-            closeGeneratedAccountModal();
-            // Switch to login tab
-            document.getElementById('loginTab').click();
-        }
-
-        // Function to hide credentials and show login
-        function backToLogin() {
-            document.getElementById('signupCredentials').style.display = 'none';
-            // Clear inline display style and show signup form properly
-            document.getElementById('signupForm').style.display = '';
-            document.getElementById('signupForm').classList.add('active');
-            // Switch to login tab using the proper function
-            document.getElementById('loginTab').click();
-            sessionStorage.removeItem('signupCredentials');
-            
-            // Clear saved signup form data after successful login
-            clearSignupFormData();
-        }
-
-        // Check for stored credentials or pending verification on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            const credentials = sessionStorage.getItem('signupCredentials');
-            const pendingUserId = sessionStorage.getItem('pendingVerificationUserId');
-
-            if (credentials) {
-                showSignupCredentials();
-            } else if (pendingUserId) {
-                showWaitingForVerification(pendingUserId);
-            }
-        });
-
-        // Extract lastname from fullname
+        }}, 5000);
         function extractLastname(fullname) {
             const names = fullname.trim().split(/\s+/);
             if (names.length < 2) {
@@ -4087,21 +3705,7 @@
         }
         function closeRafModal() {
             document.getElementById('raf-preview-modal').style.display = 'none';
-        }
-        function closeGeneratedModal() {
-            document.getElementById('generatedAccountModal').style.display = 'none';
-            // Reset form after modal is closed
-            document.getElementById('signupForm').reset();
-            document.getElementById('gradeGroup').style.display = 'none';
-            document.getElementById('signup-grade').disabled = true;
-            document.getElementById('sectionGroup').style.display = 'none';
-            document.getElementById('signup-section').disabled = true;
-            document.getElementById('rafGroup').style.display = 'none';
-            document.getElementById('educatorIdGroup').style.display = 'none';
-            document.getElementById('signup-raf-error').style.display = 'none';
-            document.getElementById('signup-educator-id-error').style.display = 'none';
-        }
-        window.previewRaf = previewRaf;
+        }window.previewRaf = previewRaf;
         // >>> NEW: Show Success Login Modal
         function showSuccessModal() {
             const modal = document.getElementById('successLoginModal');
@@ -4322,36 +3926,7 @@
             // Add version parameter only for non-data URLs to avoid issues with base64
             const href = faviconSrc.startsWith('data:') ? faviconSrc : faviconSrc + '?v=1';
             faviconLink.href = href;
-        }
-
-        // Function to show generated account modal
-        function showGeneratedAccountModal(user) {
-            // Hide waiting verification screen
-            document.getElementById('waitingVerification').style.display = 'none';
-            // Restore login and signup tabs
-            document.getElementById('loginTab').style.display = 'flex';
-            document.getElementById('signupTab').style.display = 'flex';
-            // Show modal with credentials
-            document.getElementById('gen-acc-email').textContent = user.email;
-            document.getElementById('gen-acc-password').textContent = user.password;
-            document.getElementById('generatedAccountModal').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Function to close generated account modal
-        function closeGeneratedAccountModal() {
-            document.getElementById('generatedAccountModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        // Function to proceed to login
-        function proceedToLogin() {
-            closeGeneratedAccountModal();
-            // Switch to login tab
-            document.getElementById('loginTab').click();
-        }
-
-        // Function to reset login form state on page load/back navigation
+        }// Function to reset login form state on page load/back navigation
         function resetLoginFormState() {
             // Clear password field
             const passwordField = document.getElementById('login-password');
@@ -4391,85 +3966,7 @@
             if (termsCheckbox) {
                 termsCheckbox.checked = false;
             }
-        }
-
-        // Function to show waiting for verification screen
-        function showWaitingForVerification(userId) {
-            // Hide all auth forms and show waiting screen
-            document.querySelectorAll('.auth-form').forEach(form => form.style.display = 'none');
-            document.getElementById('waitingVerification').style.display = 'flex';
-            // Hide login and signup tabs
-            document.getElementById('loginTab').style.display = 'none';
-            document.getElementById('signupTab').style.display = 'none';
-
-            // Remove the "back to signup" link to prevent redundant registration attempts
-            const backToSignupLink = document.querySelector('#waitingVerification a[onclick="backToSignup()"]');
-            if (backToSignupLink) {
-                backToSignupLink.style.display = 'none';
-            }
-
-            // Start polling for verification status
-            startVerificationPolling(userId);
-        }
-
-        // Function to go back to login
-        function backToLogin() {
-            // Hide waiting verification
-            document.getElementById('waitingVerification').style.display = 'none';
-            // Restore login and signup tabs
-            document.getElementById('loginTab').style.display = 'flex';
-            document.getElementById('signupTab').style.display = 'flex';
-            // Clear inline display styles and use class-based toggling
-            document.getElementById('loginForm').style.display = '';
-            document.getElementById('loginForm').classList.add('active');
-            document.getElementById('signupForm').style.display = '';
-            document.getElementById('signupForm').classList.remove('active');
-            // Update tab states
-            document.getElementById('loginTab').classList.add('active');
-            document.getElementById('signupTab').classList.remove('active');
-            document.getElementById('authContainer').classList.remove('auth-container--signup');
-        }
-
-        // Function to go back to signup (keeps user data so they can modify)
-        function backToSignup() {
-            // Clear any ongoing verification polling
-            const pollInterval = sessionStorage.getItem('verificationPollInterval');
-            if (pollInterval) {
-                clearInterval(parseInt(pollInterval));
-                sessionStorage.removeItem('verificationPollInterval');
-            }
-            // Clear previous verification state
-            sessionStorage.removeItem('pendingVerificationUserId');
-            
-            // NOTE: We keep the form data so user can modify their answers
-            // Only hide dynamic fields that should be hidden
-            document.getElementById('gradeGroup').style.display = 'none';
-            document.getElementById('signup-grade').disabled = true;
-            document.getElementById('sectionGroup').style.display = 'none';
-            document.getElementById('signup-section').disabled = true;
-            document.getElementById('rafGroup').style.display = 'none';
-            document.getElementById('educatorIdGroup').style.display = 'none';
-            document.getElementById('signup-raf-error').style.display = 'none';
-            document.getElementById('signup-educator-id-error').style.display = 'none';
-            
-            // Hide waiting verification and show signup form
-            document.getElementById('waitingVerification').style.display = 'none';
-            // Restore login and signup tabs
-            document.getElementById('loginTab').style.display = 'flex';
-            document.getElementById('signupTab').style.display = 'flex';
-            document.getElementById('signupForm').style.display = '';
-            document.getElementById('signupForm').classList.add('active');
-            document.getElementById('loginForm').style.display = '';
-            document.getElementById('loginForm').classList.remove('active');
-            // Update tab states
-            document.getElementById('signupTab').classList.add('active');
-            document.getElementById('loginTab').classList.remove('active');
-            document.getElementById('authContainer').classList.add('auth-container--signup');
-            
-            // Restore form data from localStorage
-            restoreSignupFormData();
-        }
-        </script>
+        }</script>
         </div>
         <!-- Closing stiBuildingSection -->
         </div>

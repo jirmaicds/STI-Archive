@@ -3008,6 +3008,7 @@ style="cursor:pointer;">
   var activeFilters = {};
   function filterArticles(category, value, attribute, additional) {
     if (category === 'research' || category === 'capstone') { currentFilter = { category, value: null, attribute: null, additional: null }; }
+    if (category === null && value === null && !attribute) { activeFilters = {}; currentFilter = { category: null, value: null, attribute: null, additional: null }; currentQuery = ''; }
     else if (attribute) { if (value === null) delete activeFilters[attribute]; else activeFilters[attribute] = value; if (attribute === 'topic') { currentQuery = value ? value.toLowerCase() : ''; } }
     if (category === 'research' && attribute === 'type') lastGrade = value;
     else if (category === 'research' && attribute === 'strand' && lastGrade) additional = 'type=' + lastGrade;

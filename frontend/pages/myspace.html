@@ -1029,22 +1029,26 @@ color: #ffd700;
       color: #aaa;
     }
 
-    .toolbar {
-       display: flex;
-       gap: 10px;
-       flex-wrap: wrap;
-       align-items: center;
-       margin-bottom: 15px;
-       background: transparent;
-       border: 1px solid #ccc;
-       padding: 10px;
-       position: relative;
-       z-index: 1001;
-       height: 150px;
-       min-height: 150px;
-       overflow: visible;
-       transition: none;
-     }
+     .toolbar {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 8px;
+        background: transparent;
+        border: 1px solid #ccc;
+        padding: 6px;
+        position: relative;
+        z-index: 1001;
+        height: auto;
+        min-height: 60px;
+        overflow: visible;
+        transition: none;
+      }
+      .toolbar.expanded {
+        height: auto;
+        padding: 6px;
+      }
 
     .toolbar.expanded {
       height: 150px;
@@ -2761,6 +2765,15 @@ color: #ffd700;
          z-index: 3000 !important;
        }
     }
+    @media (max-width: 768px) {
+      #pdf-viewer-modal > div { width: 95vw !important; height: 90vh !important; }
+      #pdf-viewer-modal #pdf-viewer-container { height: 70vh !important; }
+      #pdf-viewer-modal canvas { max-width: 100% !important; height: auto !important; }
+      .toolbar { min-height: 40px; padding: 4px; gap: 4px; }
+      .toolbar button, .toolbar select, .toolbar input { font-size: 11px; padding: 4px 6px; }
+      .editor, .file-viewer { width: 100% !important; min-height: 300px; }
+      #docPreview { width: 100% !important; }
+    }
   </style>
 </head>
 <body>
@@ -3874,15 +3887,16 @@ color: #ffd700;
         }
 
         // Study viewer functionality
-        function goToLibrary() {
-             // Save current editor state
-             const title = document.getElementById('docTitle').value;
-             const content = Array.from(document.querySelectorAll('.page')).map(p => p.innerHTML).join('<hr>');
-              const isSTITemplate = document.querySelector('.page.sti-template') !== null;
-              localStorage.setItem('editorState', JSON.stringify({title, content, isSTITemplate}));
+         function goToLibrary() {
+              // Save current editor state
+              const title = document.getElementById('docTitle').value;
+              const content = Array.from(document.querySelectorAll('.page')).map(p => p.innerHTML).join('<hr>');
+               const isSTITemplate = document.querySelector('.page.sti-template') !== null;
+               localStorage.setItem('editorState', JSON.stringify({title, content, isSTITemplate}));
 
-              window.location.href = 'library.html?from=myspace';
-         }
+               window.location.href = '/frontend/pages/library.html?from=myspace';
+          }
+          window.goToLibrary = goToLibrary;
 
         function goToPfp(id) {
              // Save current editor state

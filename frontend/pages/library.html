@@ -2815,6 +2815,10 @@ style="cursor:pointer;">
     if (currentFilter.category) {
       filtered = filtered.filter(a => a.getAttribute('data-category') === currentFilter.category);
     }
+    Object.keys(activeFilters).forEach(function(attr){
+      var v = activeFilters[attr];
+      filtered = filtered.filter(a => a.getAttribute('data-' + attr) === v);
+    });
     if (currentFilter.value && currentFilter.attribute) {
       // Handle 'both' case - filter by both topic AND type
       if (currentFilter.attribute === 'both') {
@@ -3001,15 +3005,13 @@ style="cursor:pointer;">
     }
   }
 
+  var activeFilters = {};
   function filterArticles(category, value, attribute, additional) {
-    if (category === 'research' && attribute === 'type') {
-      lastGrade = value;
-    } else if (category === 'research' && attribute === 'strand') {
-      if (lastGrade) {
-        additional = 'type=' + lastGrade;
-      }
-    }
-    currentFilter = { category, value, attribute, additional };
+    if (category === 'research' || category === 'capstone') { currentFilter = { category, value: null, attribute: null, additional: null }; activeFilters = {}; }
+    else if (attribute) { if (value === null) delete activeFilters[attribute]; else activeFilters[attribute] = value; }
+    if (category === 'research' && attribute === 'type') lastGrade = value;
+    else if (category === 'research' && attribute === 'strand' && lastGrade) additional = 'type=' + lastGrade;
+    if (attribute) currentFilter = { category: currentFilter.category, value, attribute, additional };
     applyAllFilters();
   }
 

@@ -2274,8 +2274,17 @@
             } catch (error) {
                 console.error('Failed to fetch users from server:', error);
             }
-            // Fallback to localStorage
-            return JSON.parse(localStorage.getItem('users')) || [];
+            // Fallback to localStorage; seed demo accounts when static hosting has no backend
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.length === 0) {
+              users = [
+                { id: 1, user_id: 1, fullname: 'Admin', email: 'admin@stiarchives.demo', password: 'admin123', role: 'admin', user_type: 'admin', verified: true, isactive: true, created_at: '2026-01-01T00:00:00Z' },
+                { id: 2, user_id: 2, fullname: 'Co Admin', email: 'coadmin@stiarchives.demo', password: 'coadmin123', role: 'coadmin', user_type: 'coadmin', verified: true, isactive: true, created_at: '2026-01-02T00:00:00Z' },
+                { id: 3, user_id: 3, fullname: 'Student', email: 'student@stiarchives.demo', password: 'student123', role: 'user', user_type: 'user', verified: true, isactive: true, created_at: '2026-01-03T00:00:00Z' }
+              ];
+              localStorage.setItem('users', JSON.stringify(users));
+            }
+            return users;
         }
         // Rate limiting variables
         let loginFailedAttempts = parseInt(localStorage.getItem('loginFailedAttempts')) || 0;

@@ -7,12 +7,12 @@
         <title>LogIn | STI Archives</title>
         <!-- Preconnect to CDN for faster initial connection -->
         <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-        <link rel="icon" type="image/png" href="frontend/assets/images/370044409_696741882497707_8408055328080058811_n.jpg?v=1" id="favicon-link">
+        <link rel="icon" type="image/png" href="/frontend/assets/images/370044409_696741882497707_8408055328080058811_n.jpg?v=1" id="favicon-link">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
         <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-        <link rel="stylesheet" href="frontend/assets/css/style.css">
+        <link rel="stylesheet" href="/frontend/assets/css/style.css">
         <!-- Page Tracking Script (only for non-admin users on specific pages) -->
-        <script src="frontend/assets/js/page-tracking.js"></script>
+        <script src="/frontend/assets/js/page-tracking.js"></script>
                 <!-- Demo mode: no Supabase client or database configured. -->
         <style>
             /* Override for index.html main-content and adsContentContainer - now at root */
@@ -193,7 +193,7 @@
             /* Larger screens - main-content overlay on background image */
             @media (min-width: 768px) {
                 #stiBuildingSection {
-                    background-image: url('frontend/assets/images/STI Building medium-dark.png');
+                    background-image: url('/frontend/assets/images/STI Building medium-dark.png');
                     background-size: cover;
                     background-position: center;
                     background-repeat: no-repeat;
@@ -1731,7 +1731,7 @@
     <div style="position: relative; width: 100%;">
     <nav class="main-navbar" id="main-navbar" style="position: absolute; top: 0; left: 0; z-index: 100;">
         <div class="sti-logo">
-            <a href="/index.html"><img src="frontend/assets/images/370044409_696741882497707_8408055328080058811_n.jpg" alt="STI Logo" style="height: 40px; width: auto; border-radius: 6px;"></a>
+            <a href="/index.html"><img src="/frontend/assets/images/370044409_696741882497707_8408055328080058811_n.jpg" alt="STI Logo" style="height: 40px; width: auto; border-radius: 6px;"></a>
             <a href="/index.html"><span style="display:flex; align-items:center; height:40px; color: #0057b8;">ARCHIVES</span></a>
         </div>
         <div style="flex:1"></div>
@@ -1783,8 +1783,8 @@
     }
     </script>
     
-        <div id="stiBuildingSection" style="position: relative; width: 100%; min-height: 100vh; height: auto; background-image: url('frontend/assets/images/STI Building medium-dark.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-        <img id="stiBuildingImage" src="frontend/assets/images/STI Building medium-dark.png" alt="STI Building" style="width:100%;height:auto;display:none;"></div>
+        <div id="stiBuildingSection" style="position: relative; width: 100%; min-height: 100vh; height: auto; background-image: url('/frontend/assets/images/STI Building medium-dark.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <img id="stiBuildingImage" src="/frontend/assets/images/STI Building medium-dark.png" alt="STI Building" style="width:100%;height:auto;display:none;"></div>
         
         <!-- Main content overlay on background image -->
         <div class="main-content" style="position: absolute; top: 0; left: 0; width: 100%; min-height: 100%; box-sizing: border-box; padding-bottom: 80px; background: none;">
@@ -1792,10 +1792,10 @@
             <div id="adsContentContainer" style="width: 45%; position: absolute; right: 5%; top: 50%; transform: translateY(-50%);">
             <div class="image-slider" style="position: relative; width: 100%; height: 300px; overflow: hidden; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                 <div class="slider-wrapper" style="display: flex; align-items: center; justify-content: center; transition: transform 0.5s ease-in-out;">
-                    <img src="frontend/assets/images/STI ARCHIVES.png" alt="STI Archives" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
-                    <img src="frontend/assets/images/1.png" alt="Image 1" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
-                    <img src="frontend/assets/images/2.png" alt="Image 2" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
-                    <img src="frontend/assets/images/3.png" alt="Image 3" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
+                    <img src="/frontend/assets/images/STI ARCHIVES.png" alt="STI Archives" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
+                    <img src="/frontend/assets/images/1.png" alt="Image 1" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
+                    <img src="/frontend/assets/images/2.png" alt="Image 2" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
+                    <img src="/frontend/assets/images/3.png" alt="Image 3" style="width: 100%; height: 100%; object-fit: cover; flex-shrink: 0;">
                 </div>
             </div>
             <button id="loginNavBtnMobile" class="login-nav-btn" onclick="toggleAuthContainer()" style="margin: 0; background: #0057b8; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 18px; font-weight: bold;">
@@ -4130,7 +4130,7 @@
         </div>
     </footer>
 
-    <script src="frontend/assets/js/script.js"></script>
+    <script src="/frontend/assets/js/script.js"></script>
     </body>
     </html>
 

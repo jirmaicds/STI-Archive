@@ -1,0 +1,11 @@
+LEARNINGS
+
+sync of dark mode for all pages 
+consistent of color changing for light and dark mode 
+consistent color design UI & UX that makes its app originality
+Clear system planning 
+information that shouldn't be exposed like api key
+
+use of tool
+such as kilo
+appropriate use of ai dont depend heavily

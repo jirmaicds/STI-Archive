@@ -2414,15 +2414,15 @@
                         setTimeout(() => {
                             const userRole = (data.user.role || '').toLowerCase();
                             if (userRole === 'admin') {
-                                window.location.href = 'admin.html';
+                                window.location.href = '/frontend/pages/admin.html';
                             } else if (userRole === 'coadmin') {
-                                window.location.href = 'coadmin.html';
+                                window.location.href = '/frontend/pages/coadmin.html';
                             } else if (userRole === 'subadmin') {
-                                window.location.href = 'subadmin.html';
+                                window.location.href = '/frontend/pages/subadmin.html';
                             } else {
-                                window.location.href = 'Homepage.html';
+                                window.location.href = '/frontend/pages/Homepage.html';
                             }
-                        }, 1500);
+                        }, 100);
                         return; // Login successful, stop here
                     } else {
                         // API returned error - show the actual error message
@@ -2459,23 +2459,23 @@
                     if (user.role === 'admin') {
                         showSuccessLoginMessage();
                         setTimeout(() => {
-                            window.location.href = "admin.html";
-                        }, 2000);
+                            window.location.href = '/frontend/pages/admin.html';
+                        }, 100);
                     } else if (user.role === 'coadmin') {
                         showSuccessLoginMessage();
                         setTimeout(() => {
-                            window.location.href = "coadmin.html";
-                        }, 2000);
+                            window.location.href = '/frontend/pages/coadmin.html';
+                        }, 100);
                     } else if (user.role === 'subadmin') {
                         showSuccessLoginMessage();
                         setTimeout(() => {
-                            window.location.href = "subadmin.html";
-                        }, 2000);
+                            window.location.href = '/frontend/pages/subadmin.html';
+                        }, 100);
                     } else {
                         showSuccessLoginMessage();
                         setTimeout(() => {
-                            window.location.href = "Homepage.html";
-                        }, 1000);
+                            window.location.href = '/frontend/pages/Homepage.html';
+                        }, 100);
                     }
                 } else {
                     messageDiv.textContent = 'Please double-check your credentials and try again.';

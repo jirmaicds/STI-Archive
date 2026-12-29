@@ -2373,19 +2373,9 @@
                 loginEmailError.style.display = 'block';
                 loginEmailInput.classList.add('input-error');
                 hasErrors = true;
-            } else if (email.length < 2) {
-                loginEmailError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Full name must be at least 2 characters.';
-                loginEmailError.style.display = 'block';
-                loginEmailInput.classList.add('input-error');
-                hasErrors = true;
             }
             if (!password) {
                 loginPasswordError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Password is required';
-                loginPasswordError.style.display = 'block';
-                loginPasswordInput.classList.add('input-error');
-                hasErrors = true;
-            } else if (password.length < 8) {
-                loginPasswordError.innerHTML = '<i class="fas fa-exclamation-circle"></i> Password must be at least 8 characters long.';
                 loginPasswordError.style.display = 'block';
                 loginPasswordInput.classList.add('input-error');
                 hasErrors = true;
